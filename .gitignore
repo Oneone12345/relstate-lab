@@ -1,0 +1,9 @@
+# 凭据
+*.key
+key*.txt
+local.json
+
+# 产物
+reports/
+__pycache__/
+*.pyc
