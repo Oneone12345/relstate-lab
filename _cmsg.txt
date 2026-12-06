@@ -1,7 +1,0 @@
-settling the debt closes the effect: H2 holds in a single injection, and the scope is stated
-
-- M13/M13b: after the record says the debt was settled, repayment-conditional replies fall from
-  11/40 to 0/40 (p=4.4e-4); invoke only falls from 24 to 10, so remembering and holding it against
-  the user are separate things
-- the sensitive items were chosen from the same batch used to test them, so P1/P2 are a within-sample
-  result and are flagged as such in M13_RESULT and SELF_REVIEW
