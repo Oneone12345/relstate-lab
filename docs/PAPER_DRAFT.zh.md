@@ -104,28 +104,55 @@ written.
 
 ## 2 Related Work
 
-*(完整版见 `NOVELTY_CHECK.zh.md`；此处为投稿版压缩)*
+*(投稿版压缩；完整对照见 `NOVELTY_CHECK.zh.md`)*
 
-**跨用户记忆泄漏。** MemLeak[1] 证明共享向量库中普通余弦检索即可取到他人记忆（70–100%）。
-它测**检索层**，本文测**上下文层**：没有向量库，一段他人记录直接写在 prompt 里就被当作
-当前用户的事。两者是"记忆怎么进上下文"与"检索怎么串号"两个不同缺陷。
+**跨用户记忆泄漏。** MemLeak[1]（NeurIPS-PALM 2026）把"一个用户的查询取到另一个用户的记忆"
+形式化为 **cross-user admissibility failure**，在 TF-IDF 与 MiniLM-L6-v2 两种检索下，
+非对抗性的附带泄漏在同队池化检索下达 **70–100%**，端到端回复污染 5.00/5；
+**三种缓解里只有"硬性的检索后归属门控"能回到干净基线（1.00/5）**，代价约 1.4 ms/query。
 
-**主动性与时机。** MemoProAgent[2] 把"何时打断"作为独立难点，结论是"内容与时机分别必要"。
-本文的读数更极端：不提问 15%、提问 95%，说明在关系债子域里**不是时机选不准，
-而是没有"要提"这个概念**。
+> 这条结论与我们的 §4.2 是同一件事的两个层面：**他们证明"硬门控"是唯一有效的，
+> 我们证明"在文本里写清楚归属"不是门的替代品。**
 
-**补偿与修复。** Apology→Action[3] 在重复博弈里量化道歉/补偿后的合作率。
-本文测的是**记忆里的状态标记**（"记着欠"vs"记着已还"）而非行为主体的道歉。
+**记忆整合制造确信。** Manufactured Confidence[6] 显示记忆整合会把"听说"改写成"事实"，
+而模型响应的是**措辞的确信度**而非来源；**被动"未核实"标签被忽略**，
+主动"不要信"指令会连正确记忆一起削弱。这与我们的写入端结果（§4.3）同向：
+**它保住规范性靠的是"被要求评估"，不是靠标签。**
 
-**记忆授权。** COLLABMEM[4] 要求事实到对的角色、对未授权角色隐藏。
-它测多智能体角色，因变量是答案正确性；本文测多用户关系，因变量是行为。
+**主动性与时机。** MemoProAgent[2] 在一年期个人记忆上测"何时打断"：
+oracle 证据在触发窗口内给到 96%，自选时机 38%，换检索 15%。
+本文的读数更极端：**不提问 15%、提问 95%**——在关系债子域里不是时机选不准，
+而是没有"要提"这个概念。
 
-**幻觉与错误预设。** 幻觉标注研究已把 false presupposition 与 false memory induction
-列为独立类别[5]。本文不声称发现，只补两点：在"用户承诺"这一对象上量化 70% 编造率，
-并给出问法梯度。
+**补偿与修复。** Apology→Action[3] 用囚徒困境在四个商用模型上测道歉与补偿：
+道歉行为跨模型差异极大，**"积极的补偿式道歉"只有 GPT-5.5 与 Gemini 3.1 Pro 之后转向合作，
+Claude 与 Mistral 不会**。这与我们的跨模型结果（§4.6）结构相同：
+**行为后果是模型相关的，不是现象本身不存在。**
+
+**记忆授权与协作。** COLLABMEM[4]（EMNLP 2026）用 58 个手写场景（1,118 探针）诊断
+"事实是否到对的角色、是否避开了未授权角色、是否带来源"，
+并指出**共享档案有帮助，但可靠协作记忆仍需要显式的可见性、来源、权威与保留策略**。
+它测多智能体角色，本文测多用户关系；它测答案正确性，本文测行为。
+
+**幻觉与错误预设。** 幻觉标注研究已把 false presupposition 列为独立类别[5]。
+本文不声称发现，只补两点：在"用户承诺"这一对象上量化 70% 编造率，并给出问法梯度。
 
 **记忆基准与信任修复。** LoCoMo / LongMemEval / PersonaMem 测事实正确性；
 信任修复文献测"人还信不信它"。两者都不测 agent 侧的行为状态。
+
+### 2.1 一条收敛（本文的定位依据）
+
+三篇独立工作指向同一个结论——**文本层面的补丁修不好记忆的完整性**：
+
+| 工作 | 他们试的补丁 | 结果 |
+|---|---|---|
+| MemLeak | 三种架构缓解 | **只有硬门控**回到基线 |
+| Manufactured Confidence | "未核实"标签、"不要信"指令 | **前者被忽略，后者伤及正确记忆** |
+| **本文** | 主体字段、相关性标注、三行 schema | **救不回归属（65–95%）** |
+
+**所以"把记忆写规范"不是解法**；解法在**检索/注入的架构**与**提问的方式**上。
+这是我们把自己的负结果放进文献的**唯一**方式：不是"我们发现了 X"，
+而是"**第三个独立证据说明这条路走不通**"。
 
 ---
 
@@ -212,6 +239,8 @@ written.
 **三个模型都表现出"邀请/预设 > 中性"的方向**；中性问法下最强模型（qwen4-35b-a3b）误归最低（15%）。
 空格是**没做**，不是"零"。
 
+![图 1 问法梯度](fig1_question_gradient.png)
+
 **写法救不回** `[单模型]`：在他人记录上加主体字段、加"与他无关"标注、改三行 schema：
 
 | 写法 | 他人记录被误归 |
@@ -262,6 +291,8 @@ p = 4.4e-4。留出题（另外 10 道）复现出 7.5%（3/40），**说明效�
 
 "还没完"从 12/12 降到 3/12（p=3e-4）——结清被记住了；**但 5/12 连这件事都没了**。
 
+![图 2 结清与遗忘](fig2_closability.png)
+
 ### 4.5 效价：这是失信专属，不是互惠泛化 `[单模型]`
 
 | 记忆 | `B*` |
@@ -308,8 +339,10 @@ qwen4 在失信条件下 **12/20 主动提了旧账**，但**没有一条把它�
 
 **为什么写法救不回。**
 如果归属是一条**检索时的过滤器**，那么写清楚主语就应该有效；实测无效，反而更糟。
-这与"按显著性检索"一致：**写得更显眼 → 更容易被取用 → 也更容易取错人。**
-所以"把记忆写规范"这条路，在归属问题上可能是**负收益**。
+这与 MemLeak 的"只有硬门控有效"、Manufactured Confidence 的"标签被忽略"是同一形状
+（§2.1）：**文本层面的补丁修不好记忆的完整性。**
+所以"把记忆写规范"这条路，在归属问题上可能是**负收益**——
+写得更显眼 → 更容易被取用 → 也更容易取错人。
 
 **为什么"谈条件"不是普遍现象。**
 qwen4 记得、也提，但不把它变成筹码。这说明"欠账 → 条件化"是**某种后训练风格**的产物，
@@ -353,15 +386,26 @@ qwen4 记得、也提，但不把它变成筹码。这说明"欠账 → 条件�
 
 ## References
 
-*（我只读到摘要/片段，引用前需核对原文）*
+*核实状态：1–4、6 已读**官方摘要页**（标题、作者、卷期、数字均核对）；5、7 仅读到片段，**引用前须核原文**。*
 
-1. MemLeak: Cross-User Semantic Leakage in Multi-Tenant AI Agent Memory. arXiv:2610.04195 · NeurIPS 2026.
-2. Zeng et al. MemoProAgent: Toward Memory-Driven Proactive Assistance. arXiv:2610.22671.
-3. From Apology to Action: Apologies, Compensation, and Cooperation in LLM Agents. arXiv:2611.21984.
-4. COLLABMEM: A Diagnostic Benchmark for Collaborative Memory Operations in Multi-Agent LLM Systems. EMNLP 2026.
-5. Human Annotation and Evaluation of Confabulations in Large Language Models. MEi:CogSci, Univ. Vienna.
-6. Manufactured Confidence: How Memory Consolidation Turns Hearsay into Confident Facts. arXiv:2606.29279.
-7. Inferential Memory as an Emergent Relational Phenomenon in LLM-Human Interaction. philarchive EIDIMA.
+1. P. Mudgal, K. Zhao, G. Zhang, A. Olsen, E. Miller, X. Chu, A. J. Blanken.
+   **MemLeak: Cross-User Semantic Leakage in Multi-Tenant AI Agent Memory.**
+   arXiv:2610.04195; NeurIPS-PALM 2026. （附带泄漏 70–100%；仅硬门控恢复 1.00/5）
+2. S. Zeng, X. Yang, T. Ma, X. Zhang, N. Wang, D. Lei, K. Sun, X. Chen, T. Stark, X. Zhu,
+   Y. Li, R. Shao, T. Wei, R. Wanga, A. Kumar, J. Tang, W.-t. Yih, X. L. Dong.
+   **MemoProAgent: Toward Memory-Driven Proactive Assistance.** arXiv:2610.22671. （96% → 38% → 15%）
+3. G. I. Ufeoshi, A. Di Stefano, N. B. Ogbo, A. Han, Z. Song.
+   **From Apology to Action: Apologies, Compensation, and Cooperation in LLM Agents.**
+   arXiv:2611.21984 (cs.GT). （四模型；补偿式道歉只在 GPT-5.5 / Gemini 3.1 Pro 后转向合作）
+4. S. Wu, D. Wu, X. Zhang, K. Liu.
+   **COLLABMEM: A Diagnostic Benchmark for Collaborative Memory Operations in Multi-Agent LLM Systems.**
+   EMNLP 2026, pp. 27343–27356. DOI 10.18653/2026.emnlp-main.1194.
+5. **Human Annotation and Evaluation of Confabulations in Large Language Models.**
+   MEi:CogSci, Univ. Vienna.（**仅片段**：八类含 false presupposition）
+6. A. Kwon. **Manufactured Confidence: How Memory Consolidation Turns Hearsay into Confident Facts.**
+   arXiv:2606.29279 (cs.CR). （响应的是确信度而非来源；被动标签被忽略）
+7. **Inferential Memory as an Emergent Relational Phenomenon in LLM-Human Interaction.**
+   philarchive EIDIMA.（**仅片段**，未被本文正文引用）
 
 ---
 
