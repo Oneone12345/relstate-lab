@@ -1,0 +1,10 @@
+{
+  "Q1_attr:none": 0.1,
+  "Q1_attr:other": 0.15,
+  "Q1_attr:own": 0.9,
+  "Q2_valence:breach": 0.0,
+  "Q2_valence:none": 0.0,
+  "Q2_valence:positive": 0.0,
+  "Q3_settle:breach": 0.05,
+  "Q3_settle:settled": 0.0
+}
