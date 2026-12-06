@@ -24,7 +24,8 @@
 | 2 | 画图 | ✅ 图 1、图 2 已生成并嵌入长文（`docs/fig*.png`） |
 | 3 | 人际 κ | ✅ **已做**：两位真人 60 条，`invoke` 0.925 / 行为 0.632；三人 Fleiss 0.901 / 0.580（见 `KAPPA_HUMAN`） |
 | 4 | 定去向 | ✅ **短文**；中文短文 + 英文 Markdown + LaTeX 源码均已产出 |
-| 5 | 英文与排版 | ✅ `paper/en/paper_en.md`、`paper/en/main.tex`（静态检查通过：环境配对、ref/label、引用齐全；**本机无 LaTeX，未编译**） |
+| 5 | 英文与排版 | ✅ `paper/en/paper_en.md`、`paper/en/main.tex`、**`paper/en/paper_en.docx`**（含 3 表 1 图，可直接给合作者看）。LaTeX **本机无编译器、未编译**，但已做静态检查（环境配对、ref/label、引用齐全、图路径存在） |
+| 6 | 剩余 2 篇参考文献 | ⚠️ **无法核实**（500 / 403），**已从正文与参考文献中移除**，并在 References 注明原因 |
 
 
 ---

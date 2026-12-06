@@ -1,7 +1,5 @@
 # Same Record, Different Reading: Question Form Drives Ownership Attribution in Agent Memory
 
-*(English draft of the short paper — mirrors `PAPER_SHORT.zh.md`; numbers identical to `audit/verdict.py`)*
-
 ## Abstract
 
 Agent memory benchmarks ask whether a fact can be recalled. We ask a different question about a
@@ -103,7 +101,7 @@ Three readings. (i) Invitation and presupposition are well above neutral in ever
 neutral elicits 0–10% but presupposition 55–70% — the question presupposes that something exists.
 (iii) Under the neutral form, the strongest model is the most reliable (15% vs 45% for a 9B one).
 
-![Figure 1](fig1_question_gradient.png)
+![Figure 1: question-form gradient on two models. Grey bars are the fabrication rate with no record.](../../docs/fig1_question_gradient.png)
 
 ### 4.1 Writing does not rescue attribution
 
@@ -151,5 +149,3 @@ closed questions preserve ownership — but that puts the burden on the interfac
    Operations in Multi-Agent LLM Systems.* EMNLP 2026, pp. 27343–27356.
 5. A. Kwon. *Manufactured Confidence: How Memory Consolidation Turns Hearsay into Confident Facts.*
    arXiv:2606.29279.
-6. *Human Annotation and Evaluation of Confabulations in Large Language Models.* MEi:CogSci,
-   University of Vienna. *(abstract only so far — full text must be checked before citing)*

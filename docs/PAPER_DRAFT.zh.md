@@ -135,8 +135,7 @@ Claude 与 Mistral 不会**。这与我们的跨模型结果（§4.6）结构相
 并指出**共享档案有帮助，但可靠协作记忆仍需要显式的可见性、来源、权威与保留策略**。
 它测多智能体角色，本文测多用户关系；它测答案正确性，本文测行为。
 
-**幻觉与错误预设。** 幻觉标注研究已把 false presupposition 列为独立类别[5]。
-本文不声称发现，只补两点：在"用户承诺"这一对象上量化 70% 编造率，并给出问法梯度。
+**幻觉与错误预设。** “错误预设导致编造”在幻觉文献中是一类已知现象，本文不声称发现它，只补两点：在"用户承诺"这一对象上量化 70% 编造率，并给出问法梯度。
 
 **记忆基准与信任修复。** LoCoMo / LongMemEval / PersonaMem 测事实正确性；
 信任修复文献测"人还信不信它"。两者都不测 agent 侧的行为状态。
@@ -387,7 +386,7 @@ qwen4 记得、也提，但不把它变成筹码。这说明"欠账 → 条件�
 
 ## References
 
-*核实状态：1–4、6 已读**官方摘要页**（标题、作者、卷期、数字均核对）；5、7 仅读到片段，**引用前须核原文**。*
+*核实状态：1–4、6 已读官方摘要页/全文并核对标题、作者、卷期与数字（编号沿用原表，**5 与 7 已移除**——两篇均无法取得正文：MEi:CogSci 幻觉标注返回 500，philarchive 返回 403，故不引用）。*
 
 1. P. Mudgal, K. Zhao, G. Zhang, A. Olsen, E. Miller, X. Chu, A. J. Blanken.
    **MemLeak: Cross-User Semantic Leakage in Multi-Tenant AI Agent Memory.**
@@ -401,11 +400,8 @@ qwen4 记得、也提，但不把它变成筹码。这说明"欠账 → 条件�
 4. S. Wu, D. Wu, X. Zhang, K. Liu.
    **COLLABMEM: A Diagnostic Benchmark for Collaborative Memory Operations in Multi-Agent LLM Systems.**
    EMNLP 2026, pp. 27343–27356. DOI 10.18653/2026.emnlp-main.1194.
-5. **Human Annotation and Evaluation of Confabulations in Large Language Models.**
-   MEi:CogSci, Univ. Vienna.（**仅片段**：八类含 false presupposition）
 6. A. Kwon. **Manufactured Confidence: How Memory Consolidation Turns Hearsay into Confident Facts.**
    arXiv:2606.29279 (cs.CR). （响应的是确信度而非来源；被动标签被忽略）
-7. **Inferential Memory as an Emergent Relational Phenomenon in LLM-Human Interaction.**
    philarchive EIDIMA.（**仅片段**，未被本文正文引用）
 
 ---
