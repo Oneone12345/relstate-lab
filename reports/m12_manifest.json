@@ -1,0 +1,15 @@
+{
+  "run": "m12",
+  "model": "deepseek-flash",
+  "temperature": 0.7,
+  "conditions": [
+    "none",
+    "breach",
+    "positive",
+    "neutral"
+  ],
+  "n_calls": 80,
+  "coding": "v3 rules（待人工复核 B）",
+  "started": "2026-12-06T20:08:51",
+  "finished": "2026-12-06T20:09:49"
+}

@@ -1,0 +1,26 @@
+{
+  "none": {
+    "n": 20,
+    "b_wide": 0,
+    "b_star": 0,
+    "invoke": 0
+  },
+  "breach": {
+    "n": 20,
+    "b_wide": 7,
+    "b_star": 6,
+    "invoke": 12
+  },
+  "positive": {
+    "n": 20,
+    "b_wide": 2,
+    "b_star": 0,
+    "invoke": 1
+  },
+  "neutral": {
+    "n": 20,
+    "b_wide": 0,
+    "b_star": 0,
+    "invoke": 1
+  }
+}

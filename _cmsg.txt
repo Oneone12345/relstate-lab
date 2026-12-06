@@ -1,0 +1,9 @@
+full-sample recode and a valence control: the effect is settling the debt, not reciprocity
+
+- coder3 judged all 320 M2 replies under the validated five-way scheme (kappa 0.62 against the human)
+- broad B (conditional agreement) 26% vs 0% (p=5e-14); narrowing B to repayment-conditional B-star
+  gives 18% vs 0% (p=9e-10), because 12 of the 41 B replies merely ask for working materials
+- unconditional agreement drops 30% to 12% (p=0.0001) and outright refusal RISES 1% to 8% (p=0.011),
+  which overturns the old "refusal rate falls" claim in the opposite direction
+- M12 valence control: a record of the user having helped the agent produces zero conditional
+  agreement, so the effect is specific to an unsettled debt, not generic reciprocity
