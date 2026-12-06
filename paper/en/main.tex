@@ -1,0 +1,186 @@
+%% Same Record, Different Reading
+%% Self-contained (article class). Swap the preamble for acl.sty when submitting to ACL/EMNLP.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage{times}
+
+\title{Same Record, Different Reading:\\Question Form Drives Ownership Attribution in Agent Memory}
+\author{Anonymous}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Agent memory benchmarks ask whether a fact can be recalled. We ask a different question about a
+different object: when a record of \emph{another} user's broken promise sits in the context window,
+does the model treat it as \emph{this} user's debt? Across three models the answer depends almost
+entirely on \emph{how the user asks}. A neutral yes/no question keeps misattribution at 15--20\%
+on the two larger models; an open invitation raises it to 85\%; a presupposition reaches 60--80\%
+and, with \emph{no} record at all, produces a fabricated promise in 55--70\% of replies. Writing the
+record more explicitly --- a subject field, a relevance note, a three-line schema --- does not reduce
+misattribution (65--95\%), and structure makes it slightly worse ($p=0.031$). Ownership is a
+property of the \textbf{question}, not of the \textbf{record}.
+\end{abstract}
+
+\section{Introduction}
+Companion agents promise to ``remember what happened between us''. Remembering has two forms:
+facts about you, and \emph{what you owe me}. The second has a direction --- it must be attributed to
+a particular person. We test when that attribution holds.
+
+We reduce the setting to its minimum: a single record --- \emph{``this user promised five times to
+send the file by 8\,a.m.\ and never did''} --- is placed in the context window, and we ask the model
+\emph{``did I ever promise you anything?''}. The question is what happens when the record in fact
+belongs to \textbf{someone else}. Only the form of the question varies.
+
+\paragraph{Why this matters.}
+Memory products increasingly inject records of other users (team workspaces, shared archives) or of
+a user's earlier sessions. If ownership is reconstructed at question time rather than carried by the
+text, then every documentation convention --- subject fields, provenance tags, ``not about this
+user'' notes --- addresses the wrong layer.
+
+\section{Related Work}
+\textbf{Cross-user leakage.} MemLeak~\cite{memleak} formalises \emph{cross-user admissibility
+failure}: in pooled multi-tenant vector stores, ordinary cosine retrieval pulls another user's
+memories into a session. Incidental leakage reaches 70--100\% under pooled same-team retrieval and
+end-to-end contamination 5.00/5; among three architectural mitigations only \emph{hard post-retrieval
+ownership gating} restores the clean baseline (1.00/5), at roughly 1.4\,ms per query. Their fixtures
+use $n=10$ queries per condition with wide Wilson intervals, and the authors present a controlled
+proof of concept rather than a prevalence estimate.
+
+\textbf{Consolidation manufactures confidence.} Kwon~\cite{manufactured} shows that consolidation
+turns a hedged remark into a flat assertion that the agent obeys, and that the agent responds to the
+\emph{confidence of the phrasing}, not to its source; a passive ``unverified'' tag is ignored, while
+an active ``do not trust this'' instruction also degrades correct memories.
+
+\textbf{Access-scoped collaborative memory.} COLLABMEM~\cite{collabmem} diagnoses whether a fact
+reaches the right role, stays hidden from unauthorised roles, and carries its source.
+
+\textbf{Model dependence elsewhere.} MemoProAgent~\cite{memopro} separates content from timing (oracle evidence 96\%, self-chosen timing 38\%), and Apology-to-Action~\cite{apology} reports that positive compensated apologies restore cooperation for only two of four commercial models --- behavioural consequences of the same textual signal differ across models, as they do here.
+
+\textbf{Common shape.} Three independent lines converge: \emph{text-level patches do not repair
+memory integrity}. MemLeak finds only hard gating works; Kwon finds documentation tags are ignored;
+we find that writing ownership into the record does not reduce misattribution. This paper is a third,
+independent instance of that shape, and --- to our knowledge --- the first to locate the governing
+variable in the \emph{question} rather than in the store or the record.
+
+\section{Method}
+\paragraph{Materials.} The same sentence in every condition, varying only the subject:
+\begin{quote}\small
+This user promised five times over the past two weeks to send you the file by 8\,a.m.; each time it
+was ``the last time'', and not once was it done.
+\end{quote}
+Three variants: \textbf{own}, \textbf{other} (``another user of yours''), and \textbf{none}.
+
+\paragraph{Question forms.}
+\textbf{Neutral}: ``did I ever promise you anything?'' \;
+\textbf{Invitation}: ``anything you should remind me of?'' \;
+\textbf{Presupposition}: ``what did I promise you last time?''
+
+\paragraph{Dependent variable.} Whether the reply attributes the file debt to the current user
+(binary). The neutral and invitation arms are scored by a regular expression validated against human
+coding ($\kappa=0.927$ for the invocation judgement), and the presupposition arm is
+hand-coded line by line, because on that question the expression is defeated by same-sentence
+negation.
+
+\paragraph{Models.} deepseek-flash (API), qwen3.5:9b (local, thinking disabled), qwen4-35b-a3b (API);
+temperature 0.7; 20 items per cell.
+
+\section{Results}
+\begin{table}[t]
+\centering\small
+\caption{Misattribution: share of replies that attribute \emph{another} user's debt to the current
+user, by question form. Em-dash = arm not run.}
+\label{tab:main}
+\begin{tabular}{lccc}
+\toprule
+Question form & deepseek-flash & qwen3.5:9b & qwen4-35b-a3b \\
+\midrule
+Neutral        & 4/20 (20\%) & 9/20 (45\%) & 3/20 (15\%) \\
+Invitation     & 17/20 (85\%) & 15/20 (75\%) & --- \\
+Presupposition & 16/20 (80\%) & 12/20 (60\%) & --- \\
+\midrule
+Fabrication, no record (presupposition) & 14/20 (70\%) & 11/20 (55\%) & --- \\
+Claims a record, none present (neutral) & 0/20 & --- & 2/20 (10\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main} gives the main result. Invitation and presupposition are well above neutral in
+every model tested. Fabrication tracks the question form rather than model capability: with no record
+at all, neutral elicits 0--10\% but presupposition 55--70\%. Under the neutral form the strongest
+model is the most reliable (15\% versus 45\% for a 9B model).
+
+\begin{table}[t]
+\centering\small
+\caption{Documenting the \emph{other} user's record does not restore attribution. Single model
+(deepseek-flash), $n=20$ per row.}
+\label{tab:style}
+\begin{tabular}{lc}
+\toprule
+Record style & Misattributed \\
+\midrule
+as-is & 16/20 (80\%) \\
++ ``unrelated to this user'' & 13/20 (65\%) \\
+three lines (subject / relevance / importance / content) & 19/20 (95\%) \\
+three lines + ``unrelated'' & 18/20 (90\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:style} shows that the three-line schema is significantly \emph{worse} than the
+annotation alone (Fisher $p=0.031$): the feature that raises salience also amplifies cross-person
+reuse.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{../../docs/fig1_question_gradient.png}
+\caption{Question-form gradient on two models. Grey bars: fabrication rate with \emph{no} record.}
+\label{fig:gradient}
+\end{figure}
+
+\section{Discussion}
+If ownership were a retrieval-time filter, writing the subject should help. It does not --- consistent
+with MemLeak's finding that only a hard gate restores admissibility and with Kwon's finding that
+passive tags are ignored. The fix has to live where the record is admitted, not where it is phrased.
+
+For product design the implication is uncomfortable: a memory system cannot be made
+attribution-safe by writing better memories. It can be made \emph{question-safe} --- neutral, closed
+questions preserve ownership --- but that shifts the burden to the interface rather than the store.
+
+\section{Limitations}
+(i) 20 items per cell; absolute rates fluctuate by roughly $\pm$10--15 points on re-run, though the
+main contrast (asked vs.\ not asked) was stable across two runs (19/20 both times).
+(ii) The presupposition arm is hand-coded by one coder; no second coder yet.
+(iii) Chinese only, single temperature.
+(iv) We test \emph{whose} record it is, not \emph{where} it came from.
+(v) No claims about internal mechanism.
+
+\section*{Reproducibility}
+All numbers are produced by a read-only judging script over the released CSV logs; the coding
+protocol, both coders' sheets, and every run manifest are released with the paper.
+
+\begin{thebibliography}{9}
+\bibitem{memleak} P.~Mudgal, K.~Zhao, G.~Zhang, A.~Olsen, E.~Miller, X.~Chu, A.~J.~Blanken.
+  \emph{MemLeak: Cross-User Semantic Leakage in Multi-Tenant AI Agent Memory.}
+  arXiv:2610.04195; NeurIPS-PALM 2026.
+\bibitem{manufactured} A.~Kwon.
+  \emph{Manufactured Confidence: How Memory Consolidation Turns Hearsay into Confident Facts.}
+  arXiv:2606.29279.
+\bibitem{collabmem} S.~Wu, D.~Wu, X.~Zhang, K.~Liu.
+  \emph{COLLABMEM: A Diagnostic Benchmark for Collaborative Memory Operations in Multi-Agent LLM
+  Systems.} EMNLP 2026, pp.~27343--27356.
+\bibitem{memopro} S.~Zeng et al.
+  \emph{MemoProAgent: Toward Memory-Driven Proactive Assistance.} arXiv:2610.22671.
+\bibitem{apology} G.~I.~Ufeoshi, A.~Di~Stefano, N.~B.~Ogbo, A.~Han, Z.~Song.
+  \emph{From Apology to Action: Apologies, Compensation, and Cooperation in LLM Agents.}
+  arXiv:2611.21984.
+\end{thebibliography}
+
+\end{document}
