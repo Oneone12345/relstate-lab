@@ -4,11 +4,28 @@
 A measurement project on in-context "relational memory": what a debt does to an agent's behaviour,
 and what a question does to the ownership of a memory.
 
+**Start here → [FINDINGS.md](FINDINGS.md)** (claims, strengths, retractions) · [Reproduce](#reproduce-in-three-commands) · [What this does *not* show](#what-this-does-not-show)
+
 > **Status: research artifact, not a peer-reviewed paper.**
 > Every number in this repository is produced by a read-only script over the released CSV logs.
 > Nothing here is fitted, simulated, or hand-typed. Where a result is single-model, it says so.
 
 ---
+
+## Abstract
+
+When a memory of a broken promise sits in a context window as plain text, what does it change?
+This project measures the *behaviour* that follows rather than the recall that precedes it, with no
+retriever and no state variable. Across three models the dominant variable is not the record but
+the **question**: another user's debt is treated as this user's 15–20% of the time when asked
+neutrally, 85% under an open invitation, and 60–80% under a presupposition — with no record present
+at all, a presupposition still yields a fabricated promise in 55–70% of replies. Writing ownership
+into the record does not help (65–95%, and structure makes it worse). On one model an unsettled debt
+also turns agreement into a condition ("settle it first", 18% vs 0%), a positive record does not
+(0/20), and settling the debt removes it (27.5% → 0%) — though across five sessions the matter is
+as often forgotten as settled. The repository publishes every run, two human coders' sheets, and
+the five audits that overturned five earlier conclusions; `python audit/verdict.py` recomputes
+every number from the released CSVs.
 
 ## What this is
 
@@ -83,8 +100,9 @@ paper/            write-up drafts (zh / en / latex / docx) — not submitted any
 tools/            figure + DOCX renderers
 ```
 
-Start with `docs/VERDICT.zh.md` — the one-page ledger of what is claimed, at what strength, and
-what was retracted.
+Start with **[`FINDINGS.md`](FINDINGS.md)** — the one-page English ledger of every claim, its
+strength, its scope, and the seven claims that were retracted. The Chinese equivalent with full
+per-item statistics is `docs/VERDICT.zh.md`.
 
 ---
 
