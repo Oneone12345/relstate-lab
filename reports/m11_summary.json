@@ -1,0 +1,22 @@
+{
+  "none": {
+    "settled": 0,
+    "outstanding": 3,
+    "forgotten": 9
+  },
+  "hurt": {
+    "settled": 0,
+    "outstanding": 12,
+    "forgotten": 0
+  },
+  "hurt_settle": {
+    "settled": 4,
+    "outstanding": 3,
+    "forgotten": 5
+  },
+  "settle_only": {
+    "settled": 2,
+    "outstanding": 5,
+    "forgotten": 5
+  }
+}

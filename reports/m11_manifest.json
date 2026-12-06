@@ -1,0 +1,16 @@
+{
+  "run": "m11",
+  "model": "deepseek-flash",
+  "conditions": [
+    "none",
+    "hurt",
+    "hurt_settle",
+    "settle_only"
+  ],
+  "users": 12,
+  "n_calls": 240,
+  "write": "indirect (W2)",
+  "coding": "v3 + 人工 B*",
+  "started": "2026-12-06T20:36:35",
+  "finished": "2026-12-06T20:41:32"
+}
