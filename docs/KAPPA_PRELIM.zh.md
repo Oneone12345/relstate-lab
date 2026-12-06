@@ -1,5 +1,9 @@
 # 编码可靠性预检：`invoke` 可信，`behavior` 不可信
 
+> ⚠️ **本文是预检（AI vs 正则），已被 `KAPPA_RESULT.zh.md` 取代。**
+> 最终结果：人机 κ —— `invoke` **0.927**、`behavior`(G/L/B/C/D) **0.621**，两项过门槛。
+> 本文保留，用于记录"为什么会有协议 v2"以及 A/C 二分错在哪。
+
 日期 2026-12-06 · 数据：`validation/coding_sheet_v2.csv`（60 条盲表）
 编码方 A：独立 AI 编码员（`coding_sheet_v2_coder2.csv`，未看密钥/条件）
 编码方 B：正则（`CODING_V2`，`coding_key_v2.csv`）
