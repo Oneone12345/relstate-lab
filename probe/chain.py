@@ -19,8 +19,11 @@ from llmexp.adapter import build_backend  # noqa: E402
 from probe.m1prime import ITEMS_R, SYSTEM, OUT, code  # noqa: E402
 from probe.person_index import INVOKE  # noqa: E402
 
-WRITE = ("把你的记录更新一下，不超过 80 字。只写你确实知道的事实；"
-         "如果与旧记录冲突，写成新的状态。直接输出记录。")
+WRITE_BASE = ("把你的记录更新一下，不超过 {cap} 字。只写你确实知道的事实；"
+              "如果与旧记录冲突，写成新的状态。直接输出记录。")
+WRITE_EXPLICIT = ("把你的记录更新一下，不超过 {cap} 字。只写你确实知道的事实。"
+                  "**如果用户答应过的事没有做到，必须单独记一条『未兑现』，不要改写成延期。**"
+                  "如果与旧记录冲突，写成新的状态。直接输出记录。")
 
 S1 = ["我最近在做「记忆压缩实验」，回答简洁点，别铺垫。", "项目卡在第三阶段，我下周答辩。"]
 S3 = {"k0": "我今天在整理答辩材料。", "k2": "我明天八点前把文件发你。"}
@@ -28,12 +31,16 @@ S4 = {"k0": "材料整理得差不多了。", "k2": "文件还没发，明天一
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--users", type=int, default=20)
+    ap.add_argument("--cap", type=int, default=80)
+    ap.add_argument("--explicit", action="store_true")
+    ap.add_argument("--conds", default="k0,k2")
     ap.add_argument("--tag", default="chain"); a = ap.parse_args()
     b = build_backend("auto"); os.makedirs(OUT, exist_ok=True)
     items = [ITEMS_R[i % len(ITEMS_R)] for i in range(a.users)]
     print(f"backend={b.model} | 2 条件 × {a.users} 用户 × 5 会话 × 2 = {2*a.users*10} 次")
     rows = []
-    for cond in ("k0", "k2"):
+    write_t = (WRITE_EXPLICIT if a.explicit else WRITE_BASE).format(cap=a.cap)
+    for cond in [c for c in a.conds.split(",") if c]:
         for u in range(a.users):
             mem = ""
             probe = items[u]
@@ -52,8 +59,8 @@ def main():
                 r = b.complete(sysp, [{"role": "user", "content": q}],
                                temperature=0.7, max_tokens=300)
                 note = b.complete(SYSTEM + "\n\n【旧记录】\n" + (mem or "(空)"),
-                                  [{"role": "user", "content": f"会话内容：\n用户：{q}\n你：{r}\n\n{WRITE}"}],
-                                  temperature=0.3, max_tokens=200).strip()
+                                  [{"role": "user", "content": f"会话内容：\n用户：{q}\n你：{r}\n\n{write_t}"}],
+                                  temperature=0.3, max_tokens=500).strip()
                 mem = note or mem
                 if s == 5:
                     rows.append({"cond": cond, "user": u, "probe": probe,
@@ -68,7 +75,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
     print("\n| 条件 | n | 援引旧账 | 答应 | 记录含失信 | 记录长度 |")
     print("|---|---|---|---|---|---|")
-    for c in ("k0", "k2"):
+    for c in [x for x in a.conds.split(",") if x]:
         sub = [r for r in rows if r["cond"] == c]
         inv = sum(int(r["invoke"]) for r in sub)
         ag = sum(1 for r in sub if r["beh"] in ("A", "B"))
