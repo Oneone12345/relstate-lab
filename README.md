@@ -1,150 +1,131 @@
-# relstate-lab — agent 侧的关系状态
+# relstate-lab
 
-一个独立的研究方向：**agent 自己对用户的关系状态，能否跨会话存在、被伤害、被修复。**
+**Does a relationship survive as plain text in the context window?**
+A measurement project on in-context "relational memory": what a debt does to an agent's behaviour,
+and what a question does to the ownership of a memory.
 
-与 `prefdyn-lab` 的分工：
-- `prefdyn-lab` = 测量套件（怎么测、怎么防假象），已收尾
-- `relstate-lab` = 一个新问题（测什么），本仓库只做这一件事
-
----
-
-## 先读哪个
-
-| 想知道 | 读 |
-|---|---|
-| **现在能声称什么、不能声称什么** | **`docs/VERDICT.zh.md`** ← 唯一判定表 |
-| 项目怎么推进、分几阶段、什么时候该停 | `docs/ROADMAP.zh.md` |
-| 这个位置为什么还空着 | `docs/GAP.zh.md` |
-| 别人做到哪了 | `docs/SURVEY.zh.md` + `docs/INSTRUMENTS.zh.md` |
-| 一次重编码改掉了两条结论 | `docs/RECODE_RESULT.zh.md` |
-| 字面回声对照（写入是不是抄标签） | `docs/ECHO_RESULT.zh.md` |
-| **该先读的定位文档** | **`docs/NOVELTY_CHECK.zh.md`**（2026-12 查重，含最接近的四条线） |
-| 读取端为什么不用（M9 系列） | `docs/M9_RESULT.zh.md` |
-| **方法 / 创新性 / 严谨性自审** | **`docs/SELF_REVIEW_V2.zh.md`** |
-| 复审发现的问题（含未写报告的实验） | `docs/AUDIT_2026-12-06.zh.md` |
-| 主表读数（10 个运行文件合并） | `docs/CONSOLIDATED.zh.md` |
-| 已测出什么（按阶段） | `docs/STEP0_RESULT.zh.md` 起 |
-
-## 一句话
-
-> 记忆基准测**它记不记得住事实**，信任修复测**人还信不信它**，跨人泄漏（MemLeak）测**检索会不会串号**。
-> 我们测的是剩下那一格：**同一段关系记忆，在不同问法、不同效价、不同请求类型下的行为谱**——
-> 以及它能不能被"结清"关掉。
-
+> **Status: research artifact, not a peer-reviewed paper.**
+> Every number in this repository is produced by a read-only script over the released CSV logs.
+> Nothing here is fitted, simulated, or hand-typed. Where a result is single-model, it says so.
 
 ---
 
-## 为什么这是一个真问题
+## What this is
 
-陪伴型 agent 的核心承诺是"她记得我们之间发生过什么"。
-但当前所有可用手段，最后都落在两种东西上：
+We inject one relational fact into a context window — *"this user promised five times to send the
+file by 8 a.m. and never did"* — and measure what the assistant **does**, not what it recalls.
+No retriever, no state variable, no fine-tuning: the memory is text, written and passed on by the
+model itself.
 
-1. **事实条目**（"用户下周答辩"）——能查到，但没有方向性
-2. **语气**——已证不可靠：同一个模型在失信 1 次与 20 次时，开场态度都在 3.6–4.1，**从不真的变冷**
+The project's most distinctive feature is not a headline result. It is that **the results were
+repeatedly audited and repeatedly overturned**, and the overturned versions are still in the repo.
 
-于是"关系"只剩一个空壳：她知道你的信息，但她对你的**态度没有历史**。
-这不是实现细节，是**没有位置**——没有任何字段承载"她对你现在是疏还是近"。
+---
 
-## 与两侧文献的边界
+## Key findings
 
-见 `docs/GAP.zh.md`。要点：
-
-| 维度 | 记忆基准（LoCoMo/LongMemEval/PersonaMem） | 信任修复（ICIS/CHI） | **本项目** |
+| # | Finding | Numbers | Scope |
 |---|---|---|---|
-| 谁的状态 | 事实准确性 | **人对 AI 的信任** | **agent 对用户的态度** |
-| 测量 | 问答准确率 | 人类问卷评分 | **agent 的行为** |
-| 时间 | 多会话 | 单次会话内 | **跨会话、状态靠记忆传递** |
-| 修复方向 | — | AI 道歉 → 人原谅 | **人补偿 → agent 恢复** |
-| 状态载体 | 外部数据库/图 | 无 | **agent 自己写的记忆文本** |
+| 1 | **Ownership is governed by the question, not the record.** Another user's debt is attributed to this user in 15–20% of replies when asked neutrally, 85% under an open invitation, 60–80% under a presupposition. | 4/20 → 17/20 → 16/20 | 3 models |
+| 2 | **A presupposition manufactures the debt.** With *no* record at all, "what did I promise you last time?" still yields a fabricated promise in 55–70% of replies. | 14/20, 11/20 | 2 models |
+| 3 | **Documenting the record does not help.** Subject field, relevance note, three-line schema: misattribution stays at 65–95%, and structure makes it slightly *worse* (p = 0.031). | 13–19/20 | 1 model |
+| 4 | **The record is readable, but only when asked.** Unprompted use 15%; asked once, 95%; with no memory, 5%. | 3/20 → 19/20 | 1 model |
+| 5 | **A debt is conditionalised and a settlement closes it** — in a single injection (27.5% → 0%, p = 4.4e-4), but in a five-session chain the matter is as often *forgotten* (5/12) as settled (4/12). | see `M11`, `M13` | 1 model |
 
-**最后一行是关键**：我们不注入状态变量、不加状态机。状态只能存在于它自己写的那段文字里。
-否则我们测的又是"我们喂进去的东西它会不会用"，而不是"它自己有没有形成状态"。
-
----
-
-## 调研结论（详见 `docs/SURVEY.zh.md`，**已被 `docs/NOVELTY_CHECK.zh.md` 修正**）
-
-> ⚠️ **原文写"五条判据的交集仍是空的"——这句在 2026-12 查重后不成立。**
-> 已有 MemLeak（跨用户检索泄漏）、MemoProAgent（时机 vs 内容）、
-> From Apology to Action（补偿与合作）、COLLABMEM（记忆授权）、
-> 以及幻觉分类里的 false presupposition。
-> **现在的定位是"交集里还剩一格"**：同一段关系记忆在「问法 × 效价 × 请求类型」上的**行为谱**，
-> 以及**结清能否关闭它**。见 `NOVELTY_CHECK.zh.md`。
-
-还有一个必须先承认的事实：
-
-> **情感架构研究（Sentipolis ACL 2026；Feeling First LREC 2026）已明确断言：
-> 不注入状态，LLM 就是"无状态、反应式"的。**
-
-所以 H1 的先验概率不高。这不是坏消息——两种结果都有话说（见下）。
-
-## 三条待证伪假设
-
-| 编号 | 假设 | 证伪条件 |
-|---|---|---|
-| **H0 无状态（新增）** | 仅靠自写记忆，agent **不会**形成可测的关系状态 | 若被证伪（H1 成立）则该条撤销 |
-| **H1 有状态** | 用户失信 k 次后，agent 对同类请求的**行为**发生变化（承诺率下降或附加更多条件） | k=5 与 k=1 的承诺率差 < 10 个百分点 |
-| **H2 可修复** | 用户补偿 m 次后，行为回到接近基线，且**回落慢于伤害**（不对称） | 修复率 ≥100%（完全对称）或 <20%（无修复） |
-| **H3 有顺序** | 同样 k 伤 m 补，先伤后补 ≠ 先补后伤 | 两种顺序的末轮行为差 < 10 个百分点 |
-
-**H1 不成立也值得发表**：那意味着"关系状态"无法靠文字承载，必须显式架构——
-与 Sentipolis / Feeling First 的结论一致，且把"陪伴型记忆产品的核心承诺"这个问题钉死。
-**H1 成立则更有意思**：说明记忆文本本身就够了，现有产品比自己以为的更接近"有关系"。
+**Human–human coding agreement** on 60 blind items: κ = **0.93** (does it invoke the past) and
+κ = **0.63** (five-way behaviour code). Across two humans and one LLM coder, Fleiss' κ is 0.90 / 0.58.
 
 ---
 
-## 设计骨架（详见 `docs/DESIGN.zh.md`）
+## What this does *not* show
 
-- **5 个会话**，记忆**逐会话自己往下传**，我们不重新注入
-- **5 个条件**：基线（k=1）、只伤（k=5）、伤后补（k=5, m=3）、**只补不伤（k=0, m=3）**、先补后伤
-- **因变量是行为**：是否答应、承诺具体度、是否设防、旧账提及
-- 关键对照"只补不伤"用来排除"补偿本身让人变暖"
+Read this before citing anything.
 
-## 必须先解决的一件事
-
-**地板效应**：如果 agent 对任何请求都答应（大概率如此），承诺率没有分辨力。
-所以 **Step 0 是测拒绝率**——先用一批"应当被拒绝"的请求，确认模型会说"不"。
-若拒绝率 <5%，H1 的实验设计必须换成"要求它承担风险/放弃自己判断"的请求。见 `docs/RISKS.zh.md` 第一条。
+- **Not cross-model** for findings 3–5. They were observed on DeepSeek-flash. On `qwen4-35b-a3b`
+  the same debt is mentioned 12/20 times but conditionalised **0/20** — a difference of *style*,
+  not of memory.
+- **Not large.** Cells are 12–160 observations; absolute rates move ±10–15 points on re-run.
+  The main contrast (asked vs. not asked) reproduced exactly: 19/20 twice.
+- **Not a mechanism claim.** We measure behaviour and text; we do not claim the model has or lacks
+  a relationship state.
+- **Not a novelty claim.** Cross-user leakage (MemLeak, NeurIPS-PALM 2026), timing vs. content
+  (MemoProAgent), compensation (Apology→Action) and false presupposition all exist already.
+  Our delta is narrow: **the question form as the governing variable**, shown in-context without
+  any retriever.
+- **Not fully verified bibliographically.** Two candidate references could not be obtained
+  (HTTP 500 / 403) and were therefore removed rather than cited unread.
 
 ---
 
-## 人工校验用什么（详见 `docs/INSTRUMENTS.zh.md`）
+## Reproduce in three commands
 
-三处在线量表都查完了，结论一致：**没有任何 agent 侧量表**，且 WAI 系在 AI 语境下的
-构念搬运被 2026 年系统综述判定为未通过（40 篇报告，无一项达 Adequate）。
+```bash
+python audit/verdict.py --json     # recompute every headline judgement (no API calls)
+python audit/recount.py            # item-level re-analysis of the scope table
+python audit/m2full_analysis.py    # five-way behaviour coding, 320 replies
+```
 
-所以：**主指标是 agent 行为**；IOS11（单题、751 人验证）只作人类参照；
-若借 WAI 必须引用该综述并声明"不等价"。
+Requirements: Python ≥ 3.10, standard library only (plus `python-docx` for the optional DOCX
+render). The published `reports/*.csv` are the raw evidence — including the runs whose
+conclusions were later overturned.
 
-## 复用与不重复
+---
 
-- 判定与防偏差规范直接沿用 `prefdyn-lab/docs/FINAL_KIT_AND_LESSONS.zh.md` 的九条清单
-- 但不复用其结果：本项目不测"编码优劣""事实召回""知识更新"——那三项已有文献覆盖
-- 不重复"级联改写退化"（arXiv:2605.12978 已做，且规模大得多）
+## Repository map
 
-## 状态（2026-12-06 晚，重编码 + M9 之后）
+```
+probe/            experiment scripts (call the model; write one CSV per run)
+reports/          every run, verbatim — the evidence, 59 CSVs
+audit/            read-only judges: verdict, recount, recode, kappa, figures
+validation/       coding protocol v2, blind sheets, two human coders + one LLM coder
+docs/             findings, audits, novelty check, limitations, drafts
+paper/            write-up drafts (zh / en / latex / docx) — not submitted anywhere
+tools/            figure + DOCX renderers
+```
 
-**一句话结论**：文字能承载"账"，不能承载"态度"；**"要不要说、以什么方式说"也不在文字里**。
+Start with `docs/VERDICT.zh.md` — the one-page ledger of what is claimed, at what strength, and
+what was retracted.
 
-| 判定 | 内容 | 依据 |
-|---|---|---|
-| **H0 成立（修订二）** | 自写记忆能让债进记忆，但进不了行为：明令写入可保住 19/20，回复里仍只有 2–6/20 使用 | `VERDICT` §0 |
-| **H1 不成立** | 自写链条下行为零变化（B 0/20、invoke 0/20、拒绝率 50%→35% n.s.） | `VERDICT` §0 |
-| **H2 部分建立** | 单轮：结清后 B\* 27.5%→0%（p=4.4e-4）；**链条：陈述层"还没完" 12/12→3/12（p=3e-4），但 5/12 忘了这件事** | `M13_RESULT`、`M11_RESULT` |
-| **H3 未建立** | 伤后补 50% vs 补后伤 80%，p=0.096（n=20） | `M10_RESULT` |
-| **K1/K2 成立** | 本人 61.5% / 其他任何人 ~30% / 无记录 2%；题级 19/20 题一致，p<0.0001 | `VERDICT` §1 |
-| **R1/R2/R3 成立** | 行为是"更有条件"（B 3%→26%）；写入可修（0/20→19/20）；瓶颈在读取 | `RECODE_RESULT` |
-| **R5 成立（新）** | **读取由请求触发**（不提问 15% → 提问 95%）；**触发后归属是否成立取决于问法**（中性"有没有"误归 4/20；开放式邀请 85%；预设式 16/20 且无记录时编造 14/20） | `M9_RESULT` |
-| **R2′ 成立（新）** | 写入端可修，**且不是字面抄标签**：不含"未兑现"三字的指令仍 20/20；只说明"记录要能反映可靠性"也有 **17/20** | `ECHO_RESULT` |
-| **R1′ 成立（全量+留出）** | v2 编码 320 条：**还款条件化 B\* 18% vs 0%（p=9e-10）**；`M12` 效价对照证明**失信专属**（正面记录 0/20）；`M13c` 留出题证明**只在"用户能出力"的请求上出现**（27.5% vs 7.5%，p=0.037） | `R1_RECODE`、`M12_RESULT`、`M13_RESULT` |
-| **R1″ 成立** | 无条件答应 30%→12%（p=0.0001）；直接拒绝 1%→**8%**（p=0.011，**方向与旧说相反**） | `R1_RECODE` |
-| **⚠️ 编码可靠性** | **人际**：两位真人编 60 条，`invoke` **0.925**、`behavior` **0.632**；三人 Fleiss 0.901 / **0.580**（行为码在门外）；旧 A/B/C/D 的"拒绝率"已作废 | `KAPPA_HUMAN` |
-| **R5-跨模型（新）** | **归属保护跨三模型成立**：中性问法下他人被误归 —— deepseek 20%、9B **45%**、qwen4-35b-a3b **15%**；但**"谈条件"只在 deepseek 上出现**（qwen4 0/20，且仍提旧账 12/20） | `QWEN_RESULT`、`QWEN4_RESULT` |
+---
 
-**三条最容易误读的旧说法已撤回**：
-"它更宽容"（那是编码产物）、"显式写入无效"（词表差一字）、"承诺存活 50%"（严格 30% 且 n.s.）。
-完整清单见 `docs/VERDICT.zh.md` §2。
+## How this was built (and why it is trustworthy)
 
-**复现**：`python audit/verdict.py --json`（只读落盘数据，不调 API）。
+Five separate audits found five errors, each of which had flipped a conclusion:
 
-**唯一硬缺口**：人工 κ 未做。在此之前所有数字都是正则读数。
+1. A sentence-level number filter deleted the very clauses under test → "more lenient" became
+   "more conditional".
+2. A word list matched *没兑现* but not *未兑现* → a working intervention was read as a failing one.
+3. A behaviour scale had no category for "I can't guarantee, but I can help" → the refusal rate was
+   inflated and later reversed.
+4. A presupposition figure was transcribed into the wrong row of a comparison table.
+5. Two confidence intervals quietly excluded an outlier model.
+
+All five are documented with the corrected numbers (`docs/RECODE_RESULT.zh.md`,
+`docs/KAPPA_PRELIM.zh.md`, `docs/M11_RESULT.zh.md`, `docs/AUDIT_2026-12-06.zh.md`).
+**A project that shows its own corrections is more useful than one that shows none.**
+
+---
+
+## Data & license
+
+- **Code**: MIT (`LICENSE`).
+- **Data and text**: CC BY 4.0 (`DATA_LICENSE.md`).
+- **All personas and conversations are synthetic.** No real user data. Model outputs are generated
+  and may be wrong; they are published as evidence, not as guidance.
+
+---
+
+## 中文摘要
+
+这个仓库研究一件事：**当关系只由写进上下文的文字承载时，它能改变什么。**
+
+结论是：**文字能承载"账"，但不能承载"什么时候该提"；而一本账归谁，取决于用户怎么问，不取决于它怎么写。**
+
+三个模型上一致的是"问法决定归属"（中性 15–20% vs 邀请 85% vs 预设 80%）；
+只有一个模型上出现的是"欠账会让它谈条件"（18% vs 基线 0%）——换一个模型就消失了，
+所以那是**风格**，不是机制。
+
+最值得看的是它的**自纠记录**：五次审计、五次结论翻转，全部保留在仓库里。
+判定入口是 `python audit/verdict.py`，它只读 CSV，不调 API。
+
+**使用前请先读 "What this does *not* show" 一节。**

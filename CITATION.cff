@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this measurement suite or its data, please cite the repository."
+title: "relstate-lab: in-context relational memory, measured"
+abstract: >-
+  A measurement project on whether a relationship survives as plain text in a context window.
+  It reports that ownership of a memory is governed by the form of the question rather than by how
+  the record is written (three models), that a presupposition manufactures a debt when none exists,
+  and that a settlement closes the effect in a single injection but is often forgotten across
+  sessions. All numbers are recomputed by a read-only script over released CSV logs.
+authors:
+  - alias: relstate-lab contributors
+version: "0.1.0"
+date-released: "2026-12-07"
+license: MIT
+license-url: "https://github.com/Oneone12345/relstate-lab/blob/main/LICENSE"
+repository-code: "https://github.com/Oneone12345/relstate-lab"
+keywords:
+  - agent memory
+  - relational state
+  - question form
+  - attribution
+  - reproducibility
+  - negative results
