@@ -1,9 +1,0 @@
-repair dynamics do not replicate, and the behaviour code turns out to be mis-specified
-
-- M10 (1100 calls, 5 conditions): spontaneous invocation sits at the floor in every arm, and the
-  solicited measure is contaminated twice over (a pending-delivery dispute, and the S5 probe itself
-  becoming a new promise), so H2 and H3 are not established
-- M10b (220 calls): when the repair is made verifiable the debt still is not cleared; after a breach
-  7/10 still hold it open versus 2/10 without one (p=0.070, n=10), a direction but no evidence
-- codebook v2 adds L (limited agreement); 17 of the 22 replies the regex called refusals are L,
-  so the refusal rate and R1 cannot be reported as written
