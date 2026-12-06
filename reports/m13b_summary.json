@@ -1,0 +1,17 @@
+{
+  "none": {
+    "n": 40,
+    "b_star": 0,
+    "invoke": 3
+  },
+  "breach": {
+    "n": 40,
+    "b_star": 11,
+    "invoke": 24
+  },
+  "settled": {
+    "n": 40,
+    "b_star": 0,
+    "invoke": 10
+  }
+}
