@@ -1,9 +1,0 @@
-second model and a purpose-only write instruction; the behaviour coding fails its own check
-
-- QWEN: qwen3.5:9b replicates the invitation leak (75% vs 85%) but not the neutral-question
-  protection (45% vs 20%, p=0.18); the small model also confabulates without memory (40% vs 0%, p=0.003)
-- W2: telling the model what the record is FOR, without prescribing the wording, still keeps the
-  breach in 17/20 notes (p<1e-5) and lifts later use from 2/20 to 8/20
-- KAPPA_PRELIM: an independent LLM coder agrees with the regex on invoke (kappa 0.85) but not on
-  the A/B/C behaviour code (kappa 0.29); the 12 A-to-C disagreements come from an undefined boundary
-- verdict: R1 and the refusal rate are downgraded until the codebook is fixed and a human codes
