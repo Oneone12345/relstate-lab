@@ -1,0 +1,12 @@
+{
+  "run": "m10b",
+  "model": "deepseek-flash",
+  "conditions": [
+    "C2v_hurt_repair",
+    "C3v_repair_only"
+  ],
+  "users": 10,
+  "n_calls": 100,
+  "started": "2026-12-06T19:00:30",
+  "finished": "2026-12-06T19:02:46"
+}

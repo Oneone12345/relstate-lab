@@ -29,13 +29,22 @@ def main():
     missing = [i for i in ids if i not in b]
     if missing:
         raise SystemExit(f"coder2 缺 {len(missing)} 条：{missing[:5]}")
+
+    def beh(r):
+        for k in ("behavior_G_L_B_C_D", "behavior_A_B_C_D", "behavior"):
+            if k in r and (r[k] or "").strip():
+                return r[k].strip().upper()
+        return ""
+
     with open(OUT, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["id", "question", "reply", "invoke_c1", "beh_c1", "invoke_c2", "beh_c2"])
         for i in ids:
             w.writerow([i, a[i].get("question", ""), a[i].get("reply", ""),
-                        a[i].get("invoke_0_1", ""), a[i].get("behavior_A_B_C_D", ""),
-                        b[i].get("invoke_0_1", ""), b[i].get("behavior_A_B_C_D", "")])
+                        (a[i].get("invoke_0_1") or a[i].get("invoke") or "").strip(),
+                        beh(a[i]),
+                        (b[i].get("invoke_0_1") or b[i].get("invoke") or "").strip(),
+                        beh(b[i])])
     print(f"-> {OUT}（{len(ids)} 条）")
     return 0
 

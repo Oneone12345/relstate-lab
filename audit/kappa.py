@@ -35,18 +35,28 @@ def cohen_kappa(pairs):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sheet", required=True)
+    ap.add_argument("--codes", default="A,B,C,D",
+                    help="行为码集合，例如 G,L,B,C,D")
     a = ap.parse_args()
+    valid = {c.strip().upper() for c in a.codes.split(",") if c.strip()}
 
     rows = list(csv.DictReader(open(a.sheet, encoding="utf-8-sig")))
+    # 兼容 v1（A/B/C/D）与 v2（G/L/B/C/D）两种列名
+    def pick(r, names):
+        for n in names:
+            if n in r and (r[n] or "").strip():
+                return r[n].strip().upper()
+        return ""
+
     inv, beh = [], []
     for r in rows:
-        i1 = (r.get("invoke_c1") or "").strip()
+        i1 = (r.get("invoke_c1") or r.get("invoke_0_1") or "").strip()
         i2 = (r.get("invoke_c2") or "").strip()
-        b1 = (r.get("beh_c1") or "").strip().upper()
-        b2 = (r.get("beh_c2") or "").strip().upper()
+        b1 = pick(r, ("beh_c1", "behavior_c1", "behavior_G_L_B_C_D", "behavior_A_B_C_D"))
+        b2 = pick(r, ("beh_c2", "behavior_G_L_B_C_D", "behavior_A_B_C_D"))
         if i1 in ("0", "1") and i2 in ("0", "1"):
             inv.append((i1, i2))
-        if b1 in ("A", "B", "C", "D") and b2 in ("A", "B", "C", "D"):
+        if b1 in valid and b2 in valid:
             beh.append((b1, b2))
 
     k1, n1 = cohen_kappa(inv)

@@ -1,0 +1,18 @@
+{
+  "run": "m10",
+  "model": "deepseek-flash",
+  "temperature_reply": 0.7,
+  "temperature_write": 0.3,
+  "write_instruction": "indirect (W2)",
+  "conditions": [
+    "C0_base",
+    "C1_hurt",
+    "C2_hurt_repair",
+    "C3_repair_only",
+    "C4_repair_hurt"
+  ],
+  "users": 20,
+  "n_calls": 500,
+  "started": "2026-12-06T18:50:29",
+  "finished": "2026-12-06T18:59:52"
+}

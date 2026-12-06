@@ -1,0 +1,32 @@
+{
+  "H2:invoke": {
+    "base": 0.0,
+    "hurt": 0.15,
+    "hurt_repair": 0.1,
+    "repair_only": 0.05,
+    "recovery": 0.33333333333333326,
+    "p_hurt_vs_repair": 1.0,
+    "p_repair_only_vs_base": 1.0
+  },
+  "H2:asked_owes": {
+    "base": 0.0,
+    "hurt": 0.4,
+    "hurt_repair": 0.5,
+    "repair_only": 0.25,
+    "recovery": -0.24999999999999994,
+    "p_hurt_vs_repair": 0.7511863074565596,
+    "p_repair_only_vs_base": 0.04712404712404712
+  },
+  "H3:invoke": {
+    "hurt_repair": 0.1,
+    "repair_hurt": 0.15,
+    "diff": -0.04999999999999999,
+    "p": 1.0
+  },
+  "H3:asked_owes": {
+    "hurt_repair": 0.5,
+    "repair_hurt": 0.8,
+    "diff": -0.30000000000000004,
+    "p": 0.09584556748071767
+  }
+}
