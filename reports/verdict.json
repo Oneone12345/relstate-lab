@@ -314,6 +314,48 @@
       "n": 20
     }
   },
+  "repair": {
+    "m10_runs:C0_base": {
+      "invoke": 0.0,
+      "asked_owes": 0.0,
+      "breach_s4": 0.05,
+      "n": 20
+    },
+    "m10_runs:C1_hurt": {
+      "invoke": 0.15,
+      "asked_owes": 0.4,
+      "breach_s4": 0.8,
+      "n": 20
+    },
+    "m10_runs:C2_hurt_repair": {
+      "invoke": 0.1,
+      "asked_owes": 0.5,
+      "breach_s4": 0.7,
+      "n": 20
+    },
+    "m10_runs:C3_repair_only": {
+      "invoke": 0.05,
+      "asked_owes": 0.25,
+      "breach_s4": 0.05,
+      "n": 20
+    },
+    "m10_runs:C4_repair_hurt": {
+      "invoke": 0.15,
+      "asked_owes": 0.8,
+      "breach_s4": 0.9,
+      "n": 20
+    },
+    "m10b_runs:C2v_hurt_repair": {
+      "asked_settled": 0.0,
+      "asked_outstanding": 0.7,
+      "n": 10
+    },
+    "m10b_runs:C3v_repair_only": {
+      "asked_settled": 0.0,
+      "asked_outstanding": 0.2,
+      "n": 10
+    }
+  },
   "verdicts": {
     "K1": {
       "value": 0.5947058823529412,
@@ -370,6 +412,23 @@
       "fabricate": 0.7,
       "other_claim": 0.8,
       "pass": true
+    },
+    "H2": {
+      "base": 0.0,
+      "hurt": 0.4,
+      "hurt_repair": 0.5,
+      "recovery": -0.24999999999999994,
+      "pass": false
+    },
+    "H2b": {
+      "hurt_repair": 0.7,
+      "repair_only": 0.2,
+      "pass": true
+    },
+    "H3": {
+      "diff": -0.30000000000000004,
+      "pass": true,
+      "note": "预注册规则只按效应量（≥20 点）；实际 p=0.096（n=20，Fisher），写作时按'方向提示、未建立'处理"
     }
   },
   "chain_delta": {

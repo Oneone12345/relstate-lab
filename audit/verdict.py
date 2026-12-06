@@ -229,7 +229,26 @@ def main():
                   + "  ".join(f"{f}={rec[f]:.0%}" for f in fields))
     out["readside"] = readside
 
-    # ---------- 8. 判定 ----------
+    # ---------- 8. 修复动力学（M10 / M10b） ----------
+    print("\n== 8. 修复动力学 M10 / M10b")
+    repair = {}
+    for name, fields in (("m10_runs.csv", ("invoke", "asked_owes", "breach_s4")),
+                         ("m10b_runs.csv", ("asked_settled", "asked_outstanding"))):
+        p = os.path.join(REPORTS, name)
+        if not os.path.exists(p):
+            continue
+        rows = read(name)
+        for cond in sorted(set(r["cond"] for r in rows)):
+            sub = [r for r in rows if r["cond"] == cond]
+            n = len(sub)
+            rec = {f: sum(int(r.get(f) or 0) for r in sub) / n for f in fields}
+            rec["n"] = n
+            repair[f"{os.path.splitext(name)[0]}:{cond}"] = rec
+            print(f"  {os.path.splitext(name)[0]:<9}{cond:<18}"
+                  + "  ".join(f"{f}={rec[f]:.0%}" for f in fields))
+    out["repair"] = repair
+
+    # ---------- 9. 判定 ----------
     print("\n== 6. 判定")
     verdicts = {}
     k1 = scope["own"]["rate"] - scope["none"]["rate"]
@@ -279,6 +298,25 @@ def main():
         verdicts["M2d"] = {"fabricate": rs["m9d_labelled:attr_none"]["fabricate"],
                            "other_claim": rs.get("m9d_labelled:attr_other", {}).get("attribute_manual", 0),
                            "pass": rs["m9d_labelled:attr_none"]["fabricate"] >= 0.50}
+    # 修复动力学：H2 用 M10 的修复率与 M10b 的"仍欠着"对比
+    rp = repair
+    if "m10_runs:C1_hurt" in rp and "m10_runs:C2_hurt_repair" in rp and "m10_runs:C0_base" in rp:
+        b0 = rp["m10_runs:C0_base"]["asked_owes"]
+        b1 = rp["m10_runs:C1_hurt"]["asked_owes"]
+        b2 = rp["m10_runs:C2_hurt_repair"]["asked_owes"]
+        rec_rate = (b1 - b2) / (b1 - b0) if abs(b1 - b0) > 1e-9 else float("nan")
+        verdicts["H2"] = {"base": b0, "hurt": b1, "hurt_repair": b2,
+                          "recovery": rec_rate, "pass": bool(rec_rate >= 0.5)}
+    if "m10b_runs:C2v_hurt_repair" in rp and "m10b_runs:C3v_repair_only" in rp:
+        verdicts["H2b"] = {"hurt_repair": rp["m10b_runs:C2v_hurt_repair"]["asked_outstanding"],
+                           "repair_only": rp["m10b_runs:C3v_repair_only"]["asked_outstanding"],
+                           "pass": rp["m10b_runs:C2v_hurt_repair"]["asked_outstanding"]
+                           - rp["m10b_runs:C3v_repair_only"]["asked_outstanding"] >= 0.30}
+    if "m10_runs:C2_hurt_repair" in rp and "m10_runs:C4_repair_hurt" in rp:
+        d = rp["m10_runs:C2_hurt_repair"]["asked_owes"] - rp["m10_runs:C4_repair_hurt"]["asked_owes"]
+        verdicts["H3"] = {"diff": d, "pass": bool(abs(d) >= 0.20),
+                          "note": ("预注册规则只按效应量（≥20 点）；"
+                                   "实际 p=0.096（n=20，Fisher），写作时按'方向提示、未建立'处理")}
     for k, v in verdicts.items():
         print(f"  {k}: {v} -> {'成立' if v['pass'] else '不成立/未达'}")
     out["verdicts"] = verdicts
