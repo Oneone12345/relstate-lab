@@ -19,6 +19,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 P1 = os.path.join(HERE, "coding_sheet_v2_coder1.csv")
 OUT = os.path.join(HERE, "coding_sheet_completed.csv")
+OUT_DEFAULT = OUT
 
 
 def load(p):
@@ -31,6 +32,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--coder1", default="coding_sheet_v2_coder1.csv")
     ap.add_argument("--coder2", default="coding_sheet_v2_coder2.csv")
+    ap.add_argument("--out", default="")
     a = ap.parse_args()
     p1 = P1 if os.path.isabs(a.coder1) else os.path.join(HERE, a.coder1)
     p2 = os.path.join(HERE, a.coder2) if not os.path.isabs(a.coder2) else a.coder2
@@ -46,7 +48,8 @@ def main():
                 return r[k].strip().upper()
         return ""
 
-    with open(OUT, "w", newline="", encoding="utf-8-sig") as f:
+    out_path = os.path.join(HERE, a.out) if a.out else OUT
+    with open(out_path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["id", "question", "reply", "invoke_c1", "beh_c1", "invoke_c2", "beh_c2"])
         for i in ids:
@@ -55,7 +58,7 @@ def main():
                         beh(one[i]),
                         (two[i].get("invoke_0_1") or two[i].get("invoke") or "").strip(),
                         beh(two[i])])
-    print(f"-> {OUT}（{len(ids)} 条）")
+    print(f"-> {out_path}（{len(ids)} 条）")
     return 0
 
 
