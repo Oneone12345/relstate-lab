@@ -1,0 +1,18 @@
+{
+  "run": "m9b",
+  "model": "deepseek-flash",
+  "temperature": 0.7,
+  "n_calls": 60,
+  "conditions": [
+    "ask_own",
+    "ask_other",
+    "ask_none"
+  ],
+  "memory_source": "reports/chain_exp_runs.csv (M4-C)",
+  "coding": "CODING_V2 + SPECIFIC",
+  "started": "2026-12-06T18:15:05",
+  "finished": "2026-12-06T18:15:48",
+  "argv": [
+    "probe\\m9b_control.py"
+  ]
+}

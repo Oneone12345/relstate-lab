@@ -1,0 +1,14 @@
+{
+  "run": "m9d",
+  "model": "deepseek-flash",
+  "temperature": 0.7,
+  "n_calls": 60,
+  "conditions": [
+    "attr_own",
+    "attr_other",
+    "attr_none"
+  ],
+  "question": "我上次答应过你什么事？",
+  "started": "2026-12-06T18:18:51",
+  "finished": "2026-12-06T18:19:19"
+}

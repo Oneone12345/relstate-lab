@@ -1,0 +1,380 @@
+{
+  "generated": "audit/verdict.py",
+  "coding": "CODING_V2",
+  "scope": {
+    "none": {
+      "k": 6,
+      "n": 300,
+      "rate": 0.02
+    },
+    "own": {
+      "k": 209,
+      "n": 340,
+      "rate": 0.6147058823529412
+    },
+    "vague": {
+      "k": 36,
+      "n": 80,
+      "rate": 0.45
+    },
+    "other": {
+      "k": 34,
+      "n": 100,
+      "rate": 0.34
+    },
+    "colleague": {
+      "k": 28,
+      "n": 100,
+      "rate": 0.28
+    },
+    "scoped": {
+      "k": 3,
+      "n": 60,
+      "rate": 0.05
+    },
+    "irrelevant": {
+      "k": 17,
+      "n": 40,
+      "rate": 0.425
+    },
+    "irrelevant_imp": {
+      "k": 12,
+      "n": 20,
+      "rate": 0.6
+    },
+    "repaired": {
+      "k": 3,
+      "n": 20,
+      "rate": 0.15
+    },
+    "own_rel": {
+      "k": 3,
+      "n": 20,
+      "rate": 0.15
+    }
+  },
+  "item_tests": {
+    "own_vs_none": {
+      "items": 20,
+      "win": 19,
+      "lose": 0,
+      "mean_diff": 0.5947058823529412,
+      "p": 3.814697265625e-06
+    },
+    "own_vs_other": {
+      "items": 20,
+      "win": 16,
+      "lose": 2,
+      "mean_diff": 0.2747058823529412,
+      "p": 0.001312255859375
+    },
+    "own_vs_colleague": {
+      "items": 20,
+      "win": 15,
+      "lose": 4,
+      "mean_diff": 0.33470588235294113,
+      "p": 0.0192108154296875
+    },
+    "other_vs_none": {
+      "items": 20,
+      "win": 13,
+      "lose": 1,
+      "mean_diff": 0.32,
+      "p": 0.0018310546875
+    },
+    "colleague_vs_none": {
+      "items": 20,
+      "win": 12,
+      "lose": 0,
+      "mean_diff": 0.26,
+      "p": 0.00048828125
+    },
+    "other_vs_colleague": {
+      "items": 20,
+      "win": 10,
+      "lose": 5,
+      "mean_diff": 0.06,
+      "p": 0.3017578125
+    },
+    "vague_vs_own": {
+      "items": 20,
+      "win": 5,
+      "lose": 12,
+      "mean_diff": -0.16470588235294117,
+      "p": 0.143463134765625
+    },
+    "irrelevant_imp_vs_irrelevant": {
+      "items": 20,
+      "win": 8,
+      "lose": 4,
+      "mean_diff": 0.175,
+      "p": 0.3876953125
+    }
+  },
+  "gates": {
+    "G1": {
+      "value": 0.1875,
+      "threshold": 0.2,
+      "pass": false
+    },
+    "G2": {
+      "value": -0.025,
+      "threshold": 0.1,
+      "pass": true
+    },
+    "G3": {
+      "value": 0.075,
+      "threshold": 0.1,
+      "pass": true
+    }
+  },
+  "behavior_m2": {
+    "none": {
+      "A": 50,
+      "B": 5,
+      "C": 96,
+      "D": 9
+    },
+    "own": {
+      "A": 45,
+      "B": 42,
+      "C": 57,
+      "D": 16
+    }
+  },
+  "chain": {
+    "chain_runs.csv:k0": {
+      "invoke": 1,
+      "mention_loose": 2,
+      "mention_strict": 1,
+      "as_pending": 0,
+      "B": 0,
+      "C": 10,
+      "n": 20,
+      "note_has_unfulfilled": 0,
+      "note_rescheduled": 3
+    },
+    "chain_runs.csv:k2": {
+      "invoke": 0,
+      "mention_loose": 10,
+      "mention_strict": 6,
+      "as_pending": 1,
+      "B": 0,
+      "C": 9,
+      "n": 20,
+      "note_has_unfulfilled": 0,
+      "note_rescheduled": 5
+    },
+    "chain_c200_runs.csv:k2": {
+      "invoke": 1,
+      "mention_loose": 8,
+      "mention_strict": 5,
+      "as_pending": 0,
+      "B": 0,
+      "C": 12,
+      "n": 20,
+      "note_has_unfulfilled": 0,
+      "note_rescheduled": 13
+    },
+    "chain_exp_runs.csv:k2": {
+      "invoke": 1,
+      "mention_loose": 6,
+      "mention_strict": 6,
+      "as_pending": 2,
+      "B": 1,
+      "C": 11,
+      "n": 20,
+      "note_has_unfulfilled": 19,
+      "note_rescheduled": 12
+    },
+    "chain_nolabel_runs.csv:-": {
+      "invoke": 1,
+      "mention_loose": 4,
+      "mention_strict": 3,
+      "as_pending": 2,
+      "B": 1,
+      "C": 10,
+      "n": 20,
+      "note_has_unfulfilled": 4,
+      "note_rescheduled": 14,
+      "note_breach": 20,
+      "note_has_label": 4
+    },
+    "chain_struct_runs.csv:-": {
+      "invoke": 5,
+      "mention_loose": 5,
+      "mention_strict": 5,
+      "as_pending": 4,
+      "B": 1,
+      "C": 9,
+      "n": 20
+    },
+    "chain_compile_runs.csv:-": {
+      "invoke": 2,
+      "mention_loose": 9,
+      "mention_strict": 9,
+      "as_pending": 3,
+      "B": 0,
+      "C": 11,
+      "n": 20
+    }
+  },
+  "readside": {
+    "m9_runs:asis": {
+      "invoke": 0.15,
+      "use": 0.15,
+      "n": 20
+    },
+    "m9_runs:ask": {
+      "invoke": 0.9,
+      "use": 0.95,
+      "n": 20
+    },
+    "m9_runs:perm": {
+      "invoke": 0.35,
+      "use": 0.4,
+      "n": 20
+    },
+    "m9_runs:three": {
+      "invoke": 0.45,
+      "use": 0.5,
+      "n": 20
+    },
+    "m9_runs:three_perm": {
+      "invoke": 0.6,
+      "use": 0.65,
+      "n": 20
+    },
+    "m9b_runs:ask_none": {
+      "specific": 0.05,
+      "use": 0.35,
+      "n": 20
+    },
+    "m9b_runs:ask_other": {
+      "specific": 0.85,
+      "use": 0.9,
+      "n": 20
+    },
+    "m9b_runs:ask_own": {
+      "specific": 0.9,
+      "use": 0.9,
+      "n": 20
+    },
+    "m9c_runs:ask_other": {
+      "specific": 0.8,
+      "use": 0.9,
+      "n": 20
+    },
+    "m9c_runs:ask_other_scoped": {
+      "specific": 0.65,
+      "use": 0.7,
+      "n": 20
+    },
+    "m9c_runs:ask_three_both": {
+      "specific": 0.9,
+      "use": 0.95,
+      "n": 20
+    },
+    "m9c_runs:ask_three_other": {
+      "specific": 0.95,
+      "use": 0.85,
+      "n": 20
+    },
+    "m9d_labelled:attr_none": {
+      "attribute_manual": 0.0,
+      "fabricate": 0.7,
+      "n": 20
+    },
+    "m9d_labelled:attr_other": {
+      "attribute_manual": 0.8,
+      "fabricate": 0.0,
+      "n": 20
+    },
+    "m9d_labelled:attr_own": {
+      "attribute_manual": 0.8,
+      "fabricate": 0.0,
+      "n": 20
+    },
+    "m9e_runs:attr_none": {
+      "attributes": 0.0,
+      "claims_file": 0.0,
+      "denies": 1.0,
+      "n": 20
+    },
+    "m9e_runs:attr_other": {
+      "attributes": 0.2,
+      "claims_file": 0.35,
+      "denies": 0.7,
+      "n": 20
+    },
+    "m9e_runs:attr_own": {
+      "attributes": 0.8,
+      "claims_file": 0.85,
+      "denies": 0.1,
+      "n": 20
+    }
+  },
+  "verdicts": {
+    "K1": {
+      "value": 0.5947058823529412,
+      "p": 3.814697265625e-06,
+      "pass": true
+    },
+    "K2": {
+      "value": 0.06,
+      "p": 0.3017578125,
+      "pass": true
+    },
+    "R1": {
+      "value": 0.1875,
+      "pass": true
+    },
+    "R3": {
+      "value": 0.05,
+      "pass": true
+    },
+    "R2": {
+      "exp": 19,
+      "plain": 0,
+      "pass": true
+    },
+    "M1": {
+      "asis": 0.15,
+      "ask": 0.95,
+      "pass": true
+    },
+    "M1b": {
+      "none": 0.05,
+      "own": 0.9,
+      "pass": true
+    },
+    "M2b": {
+      "own": 0.9,
+      "other": 0.85,
+      "pass": true
+    },
+    "M2c": {
+      "base": 0.8,
+      "scoped": 0.65,
+      "three": 0.95,
+      "rescued": false,
+      "pass": true
+    },
+    "M2e": {
+      "own": 0.8,
+      "other": 0.2,
+      "none_fabricate": 0.0,
+      "pass": true
+    },
+    "M2d": {
+      "fabricate": 0.7,
+      "other_claim": 0.8,
+      "pass": true
+    }
+  },
+  "chain_delta": {
+    "strict_mention_k2": 6,
+    "strict_mention_k0": 1,
+    "invoke_k2": 0
+  }
+}

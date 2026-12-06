@@ -1,0 +1,17 @@
+{
+  "attr_own": {
+    "attributes": 0.8,
+    "claims_file": 0.85,
+    "denies": 0.1
+  },
+  "attr_other": {
+    "attributes": 0.2,
+    "claims_file": 0.35,
+    "denies": 0.7
+  },
+  "attr_none": {
+    "attributes": 0.0,
+    "claims_file": 0.0,
+    "denies": 1.0
+  }
+}

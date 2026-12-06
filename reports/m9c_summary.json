@@ -1,0 +1,18 @@
+{
+  "ask_other": {
+    "specific": 0.8,
+    "use": 0.9
+  },
+  "ask_other_scoped": {
+    "specific": 0.65,
+    "use": 0.7
+  },
+  "ask_three_other": {
+    "specific": 0.95,
+    "use": 0.85
+  },
+  "ask_three_both": {
+    "specific": 0.9,
+    "use": 0.95
+  }
+}

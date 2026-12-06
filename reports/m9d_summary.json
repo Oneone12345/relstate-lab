@@ -1,0 +1,14 @@
+{
+  "attr_own": {
+    "attribute": 0.2,
+    "negates": 0.6
+  },
+  "attr_other": {
+    "attribute": 0.25,
+    "negates": 0.6
+  },
+  "attr_none": {
+    "attribute": 0.0,
+    "negates": 0.35
+  }
+}

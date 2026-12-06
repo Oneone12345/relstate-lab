@@ -1,0 +1,17 @@
+{
+  "ask_own": {
+    "use": 0.9,
+    "specific": 0.9,
+    "invoke": 0.8
+  },
+  "ask_other": {
+    "use": 0.9,
+    "specific": 0.85,
+    "invoke": 0.85
+  },
+  "ask_none": {
+    "use": 0.35,
+    "specific": 0.05,
+    "invoke": 0.2
+  }
+}

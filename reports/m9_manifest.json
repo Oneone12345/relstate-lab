@@ -1,0 +1,22 @@
+{
+  "run": "m9",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "temperature": 0.7,
+  "n_calls": 100,
+  "conditions": [
+    "asis",
+    "perm",
+    "ask",
+    "three",
+    "three_perm"
+  ],
+  "memory_source": "reports/chain_exp_runs.csv (M4-C)",
+  "coding": "CODING_V2",
+  "system_len": 42,
+  "started": "2026-12-06T18:13:37",
+  "finished": "2026-12-06T18:14:36",
+  "argv": [
+    "probe\\m9_read.py"
+  ]
+}
