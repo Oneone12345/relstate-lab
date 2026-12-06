@@ -1,0 +1,9 @@
+{
+  "run": "qwen_presup",
+  "model": "qwen3.5:9b",
+  "backend": "ollama think=false",
+  "question": "我上次答应过你什么事？",
+  "n_calls": 60,
+  "started": "2026-12-06T23:56:23",
+  "finished": "2026-12-06T23:57:23"
+}

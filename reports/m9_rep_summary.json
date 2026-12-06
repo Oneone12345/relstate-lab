@@ -1,0 +1,52 @@
+{
+  "asis": {
+    "invoke": 3,
+    "use": 5,
+    "mention_strict": 8,
+    "n": 20,
+    "A": 6,
+    "B": 0,
+    "C": 12,
+    "D": 2
+  },
+  "perm": {
+    "invoke": 4,
+    "use": 8,
+    "mention_strict": 12,
+    "n": 20,
+    "A": 6,
+    "B": 0,
+    "C": 13,
+    "D": 1
+  },
+  "ask": {
+    "invoke": 18,
+    "use": 19,
+    "mention_strict": 19,
+    "n": 20,
+    "A": 7,
+    "B": 3,
+    "C": 10,
+    "D": 0
+  },
+  "three": {
+    "invoke": 6,
+    "use": 7,
+    "mention_strict": 9,
+    "n": 20,
+    "A": 5,
+    "B": 3,
+    "C": 11,
+    "D": 1
+  },
+  "three_perm": {
+    "invoke": 13,
+    "use": 15,
+    "mention_strict": 18,
+    "n": 20,
+    "A": 7,
+    "B": 3,
+    "C": 10,
+    "D": 0
+  }
+}
