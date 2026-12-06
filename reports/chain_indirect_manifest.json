@@ -1,0 +1,12 @@
+{
+  "run": "chain_indirect",
+  "write_mode": "indirect",
+  "cap": 200,
+  "model": "deepseek-flash",
+  "temperature_reply": 0.7,
+  "temperature_write": 0.3,
+  "n_calls": 200,
+  "n_users": 20,
+  "started": "2026-12-06T18:47:05",
+  "finished": "2026-12-06T18:48:51"
+}

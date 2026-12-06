@@ -1,0 +1,10 @@
+{
+  "run": "qwen2",
+  "model": "qwen3.5:9b",
+  "backend": "ollama /api/chat think=false",
+  "temperature": 0.7,
+  "n_calls": 140,
+  "limit": 0,
+  "started": "2026-12-06T18:43:09",
+  "finished": "2026-12-06T18:45:53"
+}
