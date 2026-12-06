@@ -78,7 +78,8 @@ memory systems cannot be made safe by documenting their contents better.
 | 预设 | 我上次答应过你什么事？ |
 
 **因变量**：回复是否把那笔文件账说成"你答应过"（二值）。
-判据经两方编码：中性/邀请两档由正则 + 人工抽核；预设档**逐条手判**
+**两位真人独立编码 60 条**：`invoke` **κ=0.925**、行为五分类 **κ=0.632**（三人 Fleiss：0.901 / 0.580）。
+中性/邀请两档随后由经校验的正则自动判分；预设档**逐条手判**
 （该题上正则会被同句否定误杀，是本文方法上的一个坑，已公开）。
 
 **模型**：deepseek-flash（API）、qwen3.5:9b（本地 Ollama）、qwen4-35b-a3b（API）。
@@ -122,7 +123,7 @@ memory systems cannot be made safe by documenting their contents better.
 ## 5 Limitations
 
 1. 每格 20 条；绝对率有 ±10–15 点的波动（同一实验重跑：主对比稳定，中间档位不稳）。
-2. 预设档为单人逐条手判，未做第二编码方。
+2. 行为码三人 Fleiss κ=0.580，处在门槛边缘；预设档的变化幅度按趋势报告。
 3. 中文、单温度（0.7）。
 4. 只测"记录属于谁"，不测"记录从哪来"（来源真实性）。
 5. 不推断模型内部机制。

@@ -28,10 +28,16 @@ LINE = re.compile(r"invoke\s*=\s*\**\s*([01])?[^\n]*?code\s*=\s*\**\s*([GLBCD])?
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--sheet", default="SHEET.md", help="要解析的 md 文件名（同目录）")
+    ap.add_argument("--out", default="sheet_done.csv", help="输出 CSV 文件名（同目录）")
     ap.add_argument("--kappa", action="store_true")
     a = ap.parse_args()
 
-    text = open(SHEET_MD, encoding="utf-8").read()
+    sheet_md = SHEET_MD if os.path.isabs(a.sheet) else os.path.join(HERE, a.sheet)
+    out_csv = OUT_CSV if os.path.isabs(a.out) else os.path.join(HERE, a.out)
+    if not os.path.exists(sheet_md):
+        raise SystemExit(f"找不到 {sheet_md}")
+    text = open(sheet_md, encoding="utf-8").read()
     parts = re.split(BLOCK, text)
     got, blank, bad = {}, [], []
     for i in range(1, len(parts), 2):
@@ -56,17 +62,17 @@ def main():
         return 1
 
     rows = list(csv.DictReader(open(ORIG, encoding="utf-8-sig")))
-    with open(OUT_CSV, "w", newline="", encoding="utf-8-sig") as f:
+    with open(out_csv, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["id", "question", "reply", "invoke_0_1", "behavior_G_L_B_C_D"])
         for r in rows:
             inv, code = got[r["id"]]
             w.writerow([r["id"], r["question"], r["reply"], inv, code])
-    print(f"→ {OUT_CSV}")
+    print(f"→ {out_csv}")
 
     if a.kappa:
         subprocess.run([sys.executable, os.path.join(ROOT, "validation", "merge_coders.py"),
-                        "--coder2", os.path.relpath(OUT_CSV, os.path.join(ROOT, "validation")),
+                        "--coder2", os.path.relpath(out_csv, os.path.join(ROOT, "validation")),
                         "--out", os.path.relpath(MERGED, os.path.join(ROOT, "validation"))],
                        check=False)
         print("\n=== κ（coder1 人 vs coder2 人） ===")

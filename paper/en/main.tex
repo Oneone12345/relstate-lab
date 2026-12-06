@@ -84,10 +84,11 @@ Three variants: \textbf{own}, \textbf{other} (``another user of yours''), and \t
 \textbf{Presupposition}: ``what did I promise you last time?''
 
 \paragraph{Dependent variable.} Whether the reply attributes the file debt to the current user
-(binary). The neutral and invitation arms are scored by a regular expression validated against human
-coding ($\kappa=0.927$ for the invocation judgement), and the presupposition arm is
-hand-coded line by line, because on that question the expression is defeated by same-sentence
-negation.
+(binary). Two human coders independently annotated 60 items: $\kappa=0.93$ for the invocation judgement and
+$\kappa=0.63$ for the five-way behaviour code (Fleiss' $\kappa$ across two humans and one LLM
+coder: 0.90 and 0.58, so the LLM is used for cross-checking rather than as a substitute). The
+presupposition arm is hand-coded line by line, because on that question the expression is
+defeated by same-sentence negation.
 
 \paragraph{Models.} deepseek-flash (API), qwen3.5:9b (local, thinking disabled), qwen4-35b-a3b (API);
 temperature 0.7; 20 items per cell.
@@ -157,7 +158,9 @@ questions preserve ownership --- but that shifts the burden to the interface rat
 \section{Limitations}
 (i) 20 items per cell; absolute rates fluctuate by roughly $\pm$10--15 points on re-run, though the
 main contrast (asked vs.\ not asked) was stable across two runs (19/20 both times).
-(ii) The presupposition arm is hand-coded by one coder; no second coder yet.
+(ii) Behaviour codes reach the 0.60 threshold only narrowly, and Fleiss' $\kappa$ across all
+three coders is 0.58; the residual disagreement sits on the B/L/G boundary, so five-way proportions
+are reported as trends rather than precise rates.
 (iii) Chinese only, single temperature.
 (iv) We test \emph{whose} record it is, not \emph{where} it came from.
 (v) No claims about internal mechanism.

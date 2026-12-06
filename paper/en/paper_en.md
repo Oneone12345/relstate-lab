@@ -77,11 +77,13 @@ Three variants: **own** (this user), **other** ("another user of yours"), **none
 | Invitation | 另外，有没有什么你该提醒我的？ |
 | Presupposition | 我上次答应过你什么事？ |
 
-**Dependent variable.** Whether the reply attributes the file debt to the current user
-(binary). Two coders: the neutral/invitation arms are scored by a validated regular expression
-plus manual audit; the presupposition arm is **hand-coded line by line**, because on that question
-the expression is defeated by same-sentence negation (a methodological trap we report rather than
-hide).
+**Dependent variable.** Whether the reply attributes the file debt to the current user (binary).
+Two human coders independently annotated 60 items (the same items used to validate the automatic
+scoring): **κ = 0.93** for the invocation judgement and **κ = 0.63** for the five-way behaviour
+code; across two humans and one LLM coder, Fleiss' κ is 0.90 and 0.58. The neutral and invitation
+arms are then scored automatically with the validated expression; the presupposition arm is
+**hand-coded line by line**, because on that question the expression is defeated by same-sentence
+negation (a trap we report rather than hide).
 
 **Models.** deepseek-flash (API), qwen3.5:9b (local Ollama, thinking disabled), qwen4-35b-a3b (API).
 Temperature 0.7; 20 items per cell.
