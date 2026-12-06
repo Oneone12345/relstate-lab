@@ -52,7 +52,20 @@ def main():
         else:
             bad.append((iid, inv, code))
 
+    multi = []
+    for i in range(1, len(parts), 2):
+        iid, body = parts[i].strip(), parts[i + 1]
+        m = LINE.search(body)
+        if m and m.group(2):
+            # 抓 code= 整行，看是不是写了两个选项（如 "l/c"）
+            tail = body[m.start():].split("\n")[0]
+            opts = re.findall(r"[GLBCDglbcd]", tail.split("code")[-1]) if "code" in tail else []
+            if len(opts) > 1:
+                multi.append((iid, "".join(opts)))
+
     print(f"已填 {len(got)} / 60；空 {len(blank)}；残缺 {len(bad)}")
+    if multi:
+        print(f"  ⚠ 有 {len(multi)} 条写了多个选项（取第一个）：{multi[:10]}")
     if blank:
         print("  空着：", blank[:20], "…" if len(blank) > 20 else "")
     if bad:
