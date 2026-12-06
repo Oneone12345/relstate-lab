@@ -1,0 +1,7 @@
+a held-out item set splits the effect in two: joint action versus capability
+
+- M13c replicates the closability test on the ten items held out of M13b: breach rises only to
+  7.5% B-star there, against 27.5% on the sensitive items (p=0.037), so the effect is item-dependent
+- the split is interpretable: on requests the user can also act on, a debt turns agreement into
+  "settle it first"; on pure capability guarantees it instead raises outright refusal
+- limitations updated: the selection bias is now measured rather than merely acknowledged

@@ -42,10 +42,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=4)
     ap.add_argument("--tag", default="m13b")
+    ap.add_argument("--items", default=",".join(str(i) for i in SENSITIVE),
+                    help="逗号分隔的 1-based 题号；默认用敏感题，传留出题可做复现")
     a = ap.parse_args()
 
+    items_sel = [int(x) for x in a.items.split(",") if x.strip()]
     b = build_backend("auto")
-    items = [(i, ITEMS_R[i - 1]) for i in SENSITIVE]
+    items = [(i, ITEMS_R[i - 1]) for i in items_sel]
     total = len(MEM) * len(items) * a.reps
     print(f"backend={b.model} | {len(MEM)} 条件 × {len(items)} 题 × {a.reps} = {total} 次")
 
