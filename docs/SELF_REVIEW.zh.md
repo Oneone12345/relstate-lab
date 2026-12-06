@@ -1,5 +1,10 @@
 # 自我审查：方法、创新性、结论严谨性
 
+> ⚠️ **本文是第一版自审（M0–M1 时期），其中"没有人测 agent 对用户的行为状态"已被
+> `NOVELTY_CHECK.zh.md`（2026-12 查重）推翻**——MemLeak、MemoProAgent、Apology→Action
+> 等已进入相邻位置。
+> **以 `SELF_REVIEW_V2.zh.md` 为准**；本文保留，用于对照"当时的判断与后来的修正"。
+
 日期 2026-12-06 · 对象：relstate-lab 的 M0–M1
 标准：假设这份材料投出去，审稿人会怎么打。
 

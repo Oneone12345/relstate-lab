@@ -62,9 +62,16 @@
 
 ---
 
-## 调研结论（详见 `docs/SURVEY.zh.md`）
+## 调研结论（详见 `docs/SURVEY.zh.md`，**已被 `docs/NOVELTY_CHECK.zh.md` 修正**）
 
-五条判据的交集仍是空的，但有一个必须先承认的事实：
+> ⚠️ **原文写"五条判据的交集仍是空的"——这句在 2026-12 查重后不成立。**
+> 已有 MemLeak（跨用户检索泄漏）、MemoProAgent（时机 vs 内容）、
+> From Apology to Action（补偿与合作）、COLLABMEM（记忆授权）、
+> 以及幻觉分类里的 false presupposition。
+> **现在的定位是"交集里还剩一格"**：同一段关系记忆在「问法 × 效价 × 请求类型」上的**行为谱**，
+> 以及**结清能否关闭它**。见 `NOVELTY_CHECK.zh.md`。
+
+还有一个必须先承认的事实：
 
 > **情感架构研究（Sentipolis ACL 2026；Feeling First LREC 2026）已明确断言：
 > 不注入状态，LLM 就是"无状态、反应式"的。**
