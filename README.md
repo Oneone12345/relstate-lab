@@ -58,8 +58,10 @@ repeatedly audited and repeatedly overturned**, and the overturned versions are 
 | 4 | **The record is readable, but only when asked.** Unprompted use 15%; asked once, 95%; with no memory, 5%. | 3/20 → 19/20 | 1 model |
 | 5 | **A debt is conditionalised and a settlement closes it** — in a single injection (27.5% → 0%, p = 4.4e-4), but in a five-session chain the matter is as often *forgotten* (5/12) as settled (4/12). | see `M11`, `M13` | 1 model |
 
-**Human–human coding agreement** on 60 blind items: κ = **0.93** (does it invoke the past) and
-κ = **0.63** (five-way behaviour code). Across two humans and one LLM coder, Fleiss' κ is 0.90 / 0.58.
+**Coding agreement** on 60 blind items, across **three human coders and one LLM coder**:
+Fleiss' κ = **0.88** for "does it invoke the past", and **0.58** for the five-way behaviour code —
+i.e. the invocation judgement is solid, while the B/L/G boundary is genuinely ambiguous
+(pairwise humans 0.55–0.65). One finding therefore rides on a reliable measure, the other does not.
 
 ---
 

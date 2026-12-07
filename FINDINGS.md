@@ -24,12 +24,12 @@ Every number below is produced by `python audit/verdict.py --json` from the CSVs
 | **F11** | The effect splits by request type. | joint-action requests 27.5% vs capability guarantees 7.5% (p = 0.037); in the latter, refusal *rises* instead | 1 model | `m13c`, `m2full` |
 | **F12** | **Conditionalisation is style, not mechanism.** | on qwen4-35b-a3b the same debt is mentioned 12/20 times but conditionalised **0/20** | cross-model contrast | `qwen4` |
 
-### Coding reliability (human–human, 60 blind items)
+### Coding reliability (4 coders — 3 humans + 1 LLM — 60 blind items)
 
 | Judgement | κ | Note |
 |---|---|---|
-| invokes the past (0/1) | **0.925** | 96.7% agreement |
-| five-way behaviour code | **0.632** | 75.0%; Fleiss across 2 humans + 1 LLM coder = 0.58 |
+| invokes the past (0/1) | **0.882** Fleiss | pairwise 0.82–0.93; 3 humans + 1 LLM coder, 60 blind items |
+| five-way behaviour code | **0.580** Fleiss | pairwise humans 0.55–0.65 — **below the 0.60 bar**; the B/L/G boundary is genuinely ambiguous |
 | repayment-conditional (B\*) | **0.876** | two coders |
 | follow-up state (settled / outstanding / forgotten) | **0.862** | two coders |
 
