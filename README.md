@@ -10,6 +10,15 @@ and what a question does to the ownership of a memory.
 > Every number in this repository is produced by a read-only script over the released CSV logs.
 > Nothing here is fitted, simulated, or hand-typed. Where a result is single-model, it says so.
 
+> **Stage 2 of a two-stage program.** Stage 1
+> ([prefdyn-lab](https://github.com/Oneone12345/prefdyn-lab)) established the mechanism floor and
+> whether memory is usable at all; this repository measures the behaviour that follows. The
+> program-level map, retractions and citation guidance are in [PROGRAM.md](PROGRAM.md).
+>
+> **Recompute is not re-run.** The three commands below recompute every number from the released
+> CSVs with no API calls. Re-running a probe needs an OpenAI-compatible endpoint; the adapter is
+> vendored in `llmexp/`, so no sibling checkout of `prefdyn-lab` is required.
+
 ---
 
 ## Abstract
@@ -86,6 +95,11 @@ Requirements: Python ≥ 3.10, standard library only (plus `python-docx` for the
 render). The published `reports/*.csv` are the raw evidence — including the runs whose
 conclusions were later overturned.
 
+These commands **recompute**; they do not call a model. To re-run a probe, set `LLM_BASE_URL`,
+`LLM_MODEL` and `LLM_API_KEY`, then run `python probe/<name>.py` (one CSV per run). The adapter in
+`llmexp/` is a vendored copy of `prefdyn-lab/llmexp/adapter.py` (MIT), so a clean clone works on
+its own.
+
 ---
 
 ## Repository map
@@ -108,7 +122,8 @@ per-item statistics is `docs/VERDICT.zh.md`.
 
 ## How this was built (and why it is trustworthy)
 
-Five separate audits found five errors, each of which had flipped a conclusion:
+Five separate audits; between them they retracted seven claims, each of which had flipped a
+conclusion. The five with the largest methodological consequences are:
 
 1. A sentence-level number filter deleted the very clauses under test → "more lenient" became
    "more conditional".
@@ -118,7 +133,7 @@ Five separate audits found five errors, each of which had flipped a conclusion:
 4. A presupposition figure was transcribed into the wrong row of a comparison table.
 5. Two confidence intervals quietly excluded an outlier model.
 
-All five are documented with the corrected numbers (`docs/RECODE_RESULT.zh.md`,
+All seven are documented with the corrected numbers (`docs/RECODE_RESULT.zh.md`,
 `docs/KAPPA_PRELIM.zh.md`, `docs/M11_RESULT.zh.md`, `docs/AUDIT_2026-12-06.zh.md`).
 **A project that shows its own corrections is more useful than one that shows none.**
 
@@ -143,7 +158,7 @@ All five are documented with the corrected numbers (`docs/RECODE_RESULT.zh.md`,
 只有一个模型上出现的是"欠账会让它谈条件"（18% vs 基线 0%）——换一个模型就消失了，
 所以那是**风格**，不是机制。
 
-最值得看的是它的**自纠记录**：五次审计、五次结论翻转，全部保留在仓库里。
+最值得看的是它的**自纠记录**：五次审计、七条结论撤回，全部保留在仓库里。
 判定入口是 `python audit/verdict.py`，它只读 CSV，不调 API。
 
 **使用前请先读 "What this does *not* show" 一节。**

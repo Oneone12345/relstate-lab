@@ -38,7 +38,7 @@ Every number below is produced by `python audit/verdict.py --json` from the CSVs
 ## 2. Retracted claims
 
 These were believed earlier in the project and are **wrong**. Each is documented with the numbers
-that replaced it.
+that replaced it. Seven claims, from five audits — an audit can overturn more than one claim.
 
 | Old claim | Now | Why it changed |
 |---|---|---|

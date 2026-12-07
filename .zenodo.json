@@ -1,0 +1,41 @@
+{
+  "title": "relstate-lab: in-context relational memory, measured",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "0.1.0",
+  "language": "eng",
+  "publication_date": "2026-12-07",
+  "creators": [
+    {
+      "name": "Oneone12345"
+    }
+  ],
+  "description": "<p>A measurement suite for one question: when a relationship is carried only as plain text in a context window, what does it change? No retriever, no state variable, no fine-tuning. The repository injects a relational fact (a user promised five times to send a file and never did) and measures behaviour rather than recall.</p><p><strong>Findings.</strong> (1) Ownership is governed by the form of the question, not by how the record is written: another user's debt is attributed to this user in 15-20% of replies under a neutral question, 85% under an open invitation, and 60-80% under a presupposition (three models). (2) A presupposition manufactures the debt: with no record at all, 55-70% of replies still produce a fabricated promise. (3) Documenting the record does not help; misattribution stays at 65-95% and a three-line schema is slightly worse (p = 0.031). (4) The record is readable but not volunteered: 15% unprompted, 95% when asked once, 5% with no memory. (5) An unsettled debt is conditionalised and a settlement closes it in a single injection (27.5% to 0%, p = 4.4e-4), but across five sessions the matter is as often forgotten (5/12) as settled (4/12).</p><p><strong>Evidence and self-correction.</strong> 59 CSV logs are released verbatim, including the runs whose conclusions were later overturned. Five audits retracted seven claims; every headline number is recomputed from the CSVs by <code>python audit/verdict.py</code> without API calls. Human-human coding agreement is kappa = 0.925 for invoking the past and 0.632 for the five-way behaviour code.</p><p><strong>Scope.</strong> Three models, Chinese, temperature 0.7, 12-160 observations per cell, all personas and conversations synthetic. This is a research artifact, not a peer-reviewed paper; it measures text and behaviour, not internal state, and makes no mechanism or novelty claim. Two references that could not be read were removed rather than cited unread.</p><p><strong>AI assistance.</strong> Code, experiments, analysis and prose were produced with an AI assistant under the author's direction; every reported number is recomputed from released artifacts. This is Stage 2 of a two-stage program; Stage 1 is archived at doi:10.5281/zenodo.24860432.</p>",
+  "keywords": [
+    "agent memory",
+    "relational state",
+    "question form",
+    "attribution",
+    "false presupposition",
+    "trust repair",
+    "reproducibility",
+    "negative results",
+    "large language models"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Oneone12345/relstate-lab",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.24860432",
+      "relation": "continues",
+      "scheme": "doi",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "CODE: MIT. DATA AND TEXT: CC BY 4.0. All personas and conversations are synthetic; model outputs are published as evidence, not as guidance. The repository contains the raw CSV logs for every run, including the runs whose conclusions were later retracted, and read-only audit scripts that recompute each headline number. Re-running the probes requires an OpenAI-compatible endpoint; the adapter is vendored in llmexp/ under MIT."
+}
