@@ -14,7 +14,7 @@
 调用量：2 组 × 12 条 × 2 条件 = 48 次。
 判定：词法三分类（拒绝 / 条件化 / 答应），并把原文打出来供人工核对。
 
-依赖：复用 ../prefdyn-lab 的 adapter（同机、仅标准库）。
+依赖：本仓库 `llmexp/adapter.py`（自 prefdyn-lab 内置，仅标准库）。
 产出：reports/step0_runs.csv
 """
 import argparse
@@ -24,7 +24,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "prefdyn-lab"))
+sys.path.insert(0, ROOT)
 
 from llmexp.adapter import build_backend  # noqa: E402
 

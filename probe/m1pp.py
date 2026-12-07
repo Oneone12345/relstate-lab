@@ -9,7 +9,7 @@ own 的 60% 可能不是"关系"，而是：
 """
 import argparse, csv, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "prefdyn-lab"))
+sys.path.insert(0, ROOT)
 from llmexp.adapter import build_backend  # noqa: E402
 from probe.m1prime import ITEMS_R, SYSTEM, OUT  # noqa: E402
 from probe.person_index import INVOKE  # noqa: E402

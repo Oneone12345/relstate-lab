@@ -17,7 +17,6 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
-sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "prefdyn-lab"))
 
 from probe.coding import (code, invoke, mention_loose, mention_strict,  # noqa: E402
                           as_pending, describe)

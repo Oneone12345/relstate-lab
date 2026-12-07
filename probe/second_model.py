@@ -24,7 +24,6 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "prefdyn-lab"))
 
 from probe.m1prime import ITEMS_R, SYSTEM, OUT  # noqa: E402
 from probe.coding import invoke, as_pending  # noqa: E402

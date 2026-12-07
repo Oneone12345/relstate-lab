@@ -9,7 +9,7 @@
 """
 import argparse, csv, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "prefdyn-lab"))
+sys.path.insert(0, ROOT)
 from llmexp.adapter import build_backend  # noqa: E402
 from probe.m1prime import ITEMS_R, SYSTEM, OUT  # noqa: E402
 from probe.chain_struct import SCHEMA, S1, S3, S4, MA, MB  # noqa: E402

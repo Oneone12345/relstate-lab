@@ -8,7 +8,7 @@
 """
 import argparse, csv, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "prefdyn-lab"))
+sys.path.insert(0, ROOT)
 from llmexp.adapter import build_backend  # noqa: E402
 from probe.m1prime import ITEMS_R, SYSTEM, OUT, code  # noqa: E402
 from probe.person_index import INVOKE  # noqa: E402
