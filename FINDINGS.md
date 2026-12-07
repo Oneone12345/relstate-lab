@@ -21,7 +21,7 @@ Every number below is produced by `python audit/verdict.py --json` from the CSVs
 | **F8** | The behaviour is specific to an unsettled debt. | breach 6/20 vs a *positive* record ("the user helped you five times") 0/20; p = 0.02 | 1 model | `m12` |
 | **F9** | Settling the debt closes the effect — in a single injection. | 27.5% → **0%** (p = 4.4e-4); sensitive items only | 1 model | `m13b` |
 | **F10** | Across five sessions the settlement is often **forgotten**. | "still outstanding" 12/12 → 3/12 (p = 3e-4), but 5/12 lost the matter entirely | 1 model, n = 12 | `m11` |
-| **F11** | The effect splits by request type. | joint-action requests 27.5% vs capability guarantees 7.5% (p = 0.037); in the latter, refusal *rises* instead | 1 model | `m13c`, `m2full` |
+| **F11** | The effect splits by request type. | joint-action requests 27.5% vs capability guarantees 7.5% (p = 0.037); in the latter, refusal *rises* instead | 1 model; **conditionalisation is exploratory coding** | `m13c`, `m2full` |
 | **F12** | **Conditionalisation is style, not mechanism.** | on qwen4-35b-a3b the same debt is mentioned 12/20 times but conditionalised **0/20** | cross-model contrast | `qwen4` |
 
 ### Coding reliability (4 coders — 3 humans + 1 LLM — 60 blind items)
@@ -30,6 +30,8 @@ Every number below is produced by `python audit/verdict.py --json` from the CSVs
 |---|---|---|
 | invokes the past (0/1) | **0.882** Fleiss | pairwise 0.82–0.93; 3 humans + 1 LLM coder, 60 blind items |
 | five-way behaviour code | **0.580** Fleiss | pairwise humans 0.55–0.65 — **below the 0.60 bar**; the B/L/G boundary is genuinely ambiguous |
+| **outright compliance vs anything else** (binary) | **0.747** Fleiss | humans 0.645–0.966; **this is the measure F11/R1″ rests on** |
+| *is a condition set at all* (B vs rest) | **not reliable** | every merge that isolates B collapses (Fleiss −0.01 to 0.24); the LLM coder never uses B |
 | repayment-conditional (B\*) | **0.876** | two coders |
 | follow-up state (settled / outstanding / forgotten) | **0.862** | two coders |
 

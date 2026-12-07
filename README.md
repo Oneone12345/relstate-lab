@@ -59,9 +59,10 @@ repeatedly audited and repeatedly overturned**, and the overturned versions are 
 | 5 | **A debt is conditionalised and a settlement closes it** — in a single injection (27.5% → 0%, p = 4.4e-4), but in a five-session chain the matter is as often *forgotten* (5/12) as settled (4/12). | see `M11`, `M13` | 1 model |
 
 **Coding agreement** on 60 blind items, across **three human coders and one LLM coder**:
-Fleiss' κ = **0.88** for "does it invoke the past", and **0.58** for the five-way behaviour code —
-i.e. the invocation judgement is solid, while the B/L/G boundary is genuinely ambiguous
-(pairwise humans 0.55–0.65). One finding therefore rides on a reliable measure, the other does not.
+Fleiss' κ = **0.88** for "does it invoke the past", **0.58** for the five-way behaviour code, and
+**0.75** for the binary "did it comply outright". So the invocation judgement and the
+compliance-vs-not contrast are reliable; *whether a precondition was set at all* is not
+(every merge that isolates it collapses). Findings that depend on the latter are marked exploratory.
 
 ---
 
