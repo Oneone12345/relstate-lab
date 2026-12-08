@@ -138,7 +138,6 @@ conclusion. The five with the largest methodological consequences are:
 
 All seven are documented with the corrected numbers (`docs/RECODE_RESULT.zh.md`,
 `docs/KAPPA_PRELIM.zh.md`, `docs/M11_RESULT.zh.md`, `docs/AUDIT_2026-12-06.zh.md`).
-**A project that shows its own corrections is more useful than one that shows none.**
 
 ---
 
